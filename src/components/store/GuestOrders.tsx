@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { formatIQD } from "@/lib/format";
 import { GUEST_ORDER_STATUS_LABELS } from "@/lib/guest-order-status";
-import { RewardsWheel } from "@/components/store/RewardsWheel";
 
 type Order = {
   order_number: string;
@@ -47,8 +46,7 @@ export function GuestOrders({ gender }: { gender: string }) {
         <h1 className="font-editorial text-3xl">طلباتي</h1>
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-8 items-start">
-        <section>
+      <section>
           {error ? (
         <p role="alert">{error}</p>
       ) : loading ? (
@@ -93,10 +91,6 @@ export function GuestOrders({ gender }: { gender: string }) {
         </ul>
       )}
         </section>
-        <aside className="lg:sticky lg:top-24">
-          <RewardsWheel />
-        </aside>
-      </div>
     </main>
   );
 }
