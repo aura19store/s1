@@ -47,9 +47,9 @@ export function GuestOrders({ gender }: { gender: string }) {
         <h1 className="font-editorial text-3xl">طلباتي</h1>
       </div>
 
-      <RewardsWheel />
-
-      {error ? (
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-8 items-start">
+        <section>
+          {error ? (
         <p role="alert">{error}</p>
       ) : loading ? (
         <p>جاري تحميل الطلبات…</p>
@@ -92,6 +92,11 @@ export function GuestOrders({ gender }: { gender: string }) {
           ))}
         </ul>
       )}
+        </section>
+        <aside className="lg:sticky lg:top-24">
+          <RewardsWheel />
+        </aside>
+      </div>
     </main>
   );
 }
