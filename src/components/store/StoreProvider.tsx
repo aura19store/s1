@@ -126,6 +126,9 @@ export function StoreProvider({
   const pendingRemovalIds = useRef(new Set<number>());
   const [pendingRemovals, setPendingRemovals] = useState<ReadonlySet<number>>(new Set());
   const [wishlistIds, setWishlistIds] = useState<number[]>([]);
+  const wishlistIdsRef = useRef<number[]>([]);
+  const wishlistMutationQueues = useRef(new Map<number, Promise<void>>());
+  const wishlistMutationVersions = useRef(new Map<number, number>());
   const [isCartOpen, setCartOpen] = useState(false);
   const [isSearchOpen, setSearchOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -188,7 +191,9 @@ export function StoreProvider({
       });
       if (res.ok) {
         const data = await res.json();
-        setWishlistIds(data.allIds || data.ids || []);
+        const loadedWishlistIds = data.allIds || data.ids || [];
+        wishlistIdsRef.current = loadedWishlistIds;
+        setWishlistIds(loadedWishlistIds);
       }
     } catch {
       // ignore
@@ -319,23 +324,43 @@ export function StoreProvider({
 
   const toggleWishlist = useCallback(
     async (productId: number) => {
-      setWishlistIds((current) => current.includes(productId) ? current.filter((id) => id !== productId) : [...current, productId]);
-      try {
+      const current = wishlistIdsRef.current;
+      const next = current.includes(productId)
+        ? current.filter((id) => id !== productId)
+        : [...current, productId];
+      const shouldBeAdded = !current.includes(productId);
+      wishlistIdsRef.current = next;
+      setWishlistIds(next);
+      const version = (wishlistMutationVersions.current.get(productId) || 0) + 1;
+      wishlistMutationVersions.current.set(productId, version);
+      const previous = wishlistMutationQueues.current.get(productId) || Promise.resolve();
+      const mutation = previous.catch(() => {}).then(async () => {
         const res = await fetch("/api/store/wishlist", {
           method: "POST",
           headers: getGuestTokenHeaders({ "Content-Type": "application/json" }),
-          body: JSON.stringify({ productId }),
+          body: JSON.stringify({ productId, action: shouldBeAdded ? "add" : "remove" }),
         });
         const data = await res.json();
-        if (res.ok) {
-          if (data.guestToken) saveStoredGuestToken(data.guestToken);
-          setWishlistIds(data.allIds || []);
-          showToast(data.message);
-        } else {
-          showToast(data.error || "تعذر تحديث المفضلة.", "error");
+        if (!res.ok) throw new Error(data.error || "تعذر تحديث المفضلة.");
+        if (data.guestToken) saveStoredGuestToken(data.guestToken);
+        showToast(data.message);
+      }).catch((error) => {
+        if (wishlistMutationVersions.current.get(productId) === version) {
+          const rollback = wishlistIdsRef.current.includes(productId)
+            ? wishlistIdsRef.current.filter((id) => id !== productId)
+            : [...wishlistIdsRef.current, productId];
+          wishlistIdsRef.current = rollback;
+          setWishlistIds(rollback);
         }
-      } catch {
-        showToast("حدث خطأ في الاتصال.", "error");
+        showToast(error instanceof Error ? error.message : "حدث خطأ في الاتصال.", "error");
+      });
+      wishlistMutationQueues.current.set(productId, mutation);
+      try {
+        await mutation;
+      } finally {
+        if (wishlistMutationQueues.current.get(productId) === mutation) {
+          wishlistMutationQueues.current.delete(productId);
+        }
       }
     },
     [showToast]

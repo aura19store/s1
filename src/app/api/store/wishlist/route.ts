@@ -32,6 +32,7 @@ export async function GET(request: NextRequest) {
 
 const toggleSchema = z.object({
   productId: z.number().int().positive(),
+  action: z.enum(["add", "remove"]),
 });
 
 export async function POST(request: NextRequest) {
@@ -49,9 +50,11 @@ export async function POST(request: NextRequest) {
       parsed.data.productId
     );
 
-    let added = false;
-    if (existing) {
-      await execute(`DELETE FROM wishlists WHERE id = ?`, existing.id);
+    let added = parsed.data.action === "add";
+    if (parsed.data.action === "remove") {
+      if (existing) {
+        await execute(`DELETE FROM wishlists WHERE id = ?`, existing.id);
+      }
     } else {
       const prod = await queryOne<{ id: number }>(
         `SELECT id FROM products WHERE id = ? AND status = 'active'`,
