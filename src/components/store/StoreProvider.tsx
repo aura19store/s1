@@ -305,6 +305,7 @@ export function StoreProvider({
       if (pendingRemovalIds.current.has(itemId)) return Promise.resolve();
       pendingRemovalIds.current.add(itemId);
       setPendingRemovals(new Set(pendingRemovalIds.current));
+      setCart((previous) => cartWithoutPendingItems(previous, new Set([itemId])));
       let group = deleteGroup.current;
       if (!group || cartMutationQueue.current !== group.barrier) {
         const base = cartMutationQueue.current;
@@ -332,9 +333,11 @@ export function StoreProvider({
             setCart((previous) => cartWithoutPendingItems(previous, new Set([itemId])));
             showToast("تمت إزالة المنتج من السلة.");
           } else {
+            await refreshCart();
             showToast(data.error || "تعذر إزالة المنتج.", "error");
           }
         } catch {
+          await refreshCart();
           showToast("تعذر إزالة المنتج.", "error");
         } finally {
           cartRevision.current += 1;
@@ -342,13 +345,9 @@ export function StoreProvider({
           setPendingRemovals(new Set(pendingRemovalIds.current));
           currentGroup.count -= 1;
           if (currentGroup.count === 0) {
-            if (deleteGroup.current === currentGroup) deleteGroup.current = null;
-            try {
-              await refreshCart();
-            } finally {
-              currentGroup.resolve();
-            }
-          }
+ if (deleteGroup.current === currentGroup) deleteGroup.current = null;
+ currentGroup.resolve();
+ }
         }
       })();
     },
