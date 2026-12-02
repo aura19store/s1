@@ -346,14 +346,14 @@ export async function DELETE(request: NextRequest) {
     const token = await getGuestSessionToken();
     return await withDbClient(async (db) => {
       if (!token) {
-        return NextResponse.json({ cart: await buildCartResponse(null, db) });
+        return NextResponse.json({ deleted: true });
       }
       const cart = await db.queryOne<{ id: number }>(
         `SELECT id FROM carts WHERE session_token = ?`,
         token
       );
       if (!cart) {
-        return NextResponse.json({ cart: await buildCartResponse(token, db) });
+        return NextResponse.json({ deleted: true, guestToken: token });
       }
 
       const itemId = request.nextUrl.searchParams.get("itemId");
@@ -369,7 +369,7 @@ export async function DELETE(request: NextRequest) {
 
       return NextResponse.json({
         message: "تم الحذف من السلة.",
-        cart: await buildCartResponse(token, db, cart.id),
+        deleted: true, guestToken: token,
       });
     });
   } catch (err) {

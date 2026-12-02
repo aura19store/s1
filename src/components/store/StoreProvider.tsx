@@ -325,8 +325,8 @@ export function StoreProvider({
             headers: getGuestTokenHeaders(),
           });
           const data = await res.json();
-          if (res.ok && data.cart) {
-            if (data.cart.guestToken) saveStoredGuestToken(data.cart.guestToken);
+          if (res.ok && data.deleted) {
+            if (data.guestToken) saveStoredGuestToken(data.guestToken);
             // Concurrent responses can contain stale snapshots. Apply only this
             // confirmed deletion and reconcile after the whole group settles.
             setCart((previous) => cartWithoutPendingItems(previous, new Set([itemId])));
