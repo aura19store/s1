@@ -319,6 +319,7 @@ export function StoreProvider({
 
   const toggleWishlist = useCallback(
     async (productId: number) => {
+      setWishlistIds((current) => current.includes(productId) ? current.filter((id) => id !== productId) : [...current, productId]);
       try {
         const res = await fetch("/api/store/wishlist", {
           method: "POST",
