@@ -248,23 +248,56 @@ export function StoreProvider({
   );
 
   const updateCartQty = useCallback(
-    (itemId: number, quantity: number) => queueCartMutation(async () => {
-      try {
-        const res = await fetch("/api/store/cart", {
-          method: "PATCH",
-          headers: getGuestTokenHeaders({ "Content-Type": "application/json" }),
-          body: JSON.stringify({ itemId, quantity }),
-        });
-        const data = await res.json();
-        if (res.ok && data.cart) {
-          if (data.cart.guestToken) saveStoredGuestToken(data.cart.guestToken);
-          setCart(data.cart);
+    (itemId: number, quantity: number) => {
+      const nextQuantity = Math.max(1, Math.floor(quantity));
+      setCart((current) => {
+        const items = current.items.map((item) =>
+          item.id === itemId
+            ? { ...item, quantity: nextQuantity, lineTotal: item.unitPrice * nextQuantity }
+            : item
+        );
+        const subtotalIqd = items.reduce((sum, item) => sum + item.lineTotal, 0);
+        const discountIqd = items.reduce(
+          (sum, item) => sum + Math.max(0, item.originalPrice - item.unitPrice) * item.quantity,
+          0
+        );
+        const shippingIqd =
+          subtotalIqd > 0 && subtotalIqd < current.freeShippingThresholdIqd
+            ? current.shippingFeeIqd
+            : 0;
+        return {
+          ...current,
+          items,
+          itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
+          subtotalIqd,
+          discountIqd,
+          shippingIqd,
+          totalIqd: subtotalIqd + shippingIqd,
+          remainingForFreeShipping: Math.max(0, current.freeShippingThresholdIqd - subtotalIqd),
+        };
+      });
+      return queueCartMutation(async () => {
+        try {
+          const res = await fetch('/api/store/cart', {
+            method: 'PATCH',
+            headers: getGuestTokenHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ itemId, quantity: nextQuantity }),
+          });
+          const data = await res.json();
+          if (res.ok && data.cart) {
+            if (data.cart.guestToken) saveStoredGuestToken(data.cart.guestToken);
+            setCart(data.cart);
+          } else {
+            await refreshCart();
+            showToast(data.error || 'تعذر تحديث الكمية.', 'error');
+          }
+        } catch {
+          await refreshCart();
+          showToast('تعذر تحديث الكمية، يرجى المحاولة مجددًا.', 'error');
         }
-      } catch {
-        showToast("تعذر تحديث الكمية.", "error");
-      }
-    }),
-    [queueCartMutation, showToast]
+      });
+    },
+    [queueCartMutation, refreshCart, showToast]
   );
 
   const removeCartItem = useCallback(
