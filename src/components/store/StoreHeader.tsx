@@ -188,21 +188,7 @@ export function StoreHeader({
                 </Link>
               )}
 
-              <Link
-                href={`/store/${genderSlug}/wishlist`}
-                aria-label="المفضلة"
-                className="relative min-w-11 min-h-11 p-2.5 text-[#111111] hover:text-[#B79B6C] transition flex items-center justify-center gap-1.5"
-              >
-                <Heart className="w-[19px] h-[19px] stroke-[1.7]" />
-                <span className="hidden xl:inline text-xs font-medium">
-                  المفضلة
-                </span>
-                {wishlistIds.length > 0 && (
-                  <span className="absolute top-1.5 right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#B79B6C] text-[#111111] text-[10px] font-bold flex items-center justify-center">
-                    {wishlistIds.length}
-                  </span>
-                )}
-              </Link>
+
 
               <button
                 type="button"
@@ -340,13 +326,7 @@ export function StoreHeader({
                     حسابي
                   </Link>
                 )}
-                <Link
-                  href={`/store/${genderSlug}/wishlist`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-1.5"
-                >
-                  قائمة المفضلة ({wishlistIds.length})
-                </Link>
+
                 <Link
                   href={`/store/${genderSlug}/cart`}
                   onClick={() => setMobileMenuOpen(false)}
