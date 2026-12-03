@@ -1,12 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isSameOriginCustomerRequest } from '@/lib/customer-auth';
 import { customerOAuthClient } from '@/lib/customer-oauth';
 
 export async function GET(request: NextRequest) {
-  if (!isSameOriginCustomerRequest(request)) {
-    return NextResponse.json({ error: 'The request is not allowed.' }, { status: 403 });
-  }
-
   try {
     const client = await customerOAuthClient();
     const redirectTo = new URL('/account/google-callback', request.nextUrl.origin).toString();
