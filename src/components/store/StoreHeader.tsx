@@ -7,6 +7,7 @@ import {
   Search,
   Heart,
   UserRound,
+  Package,
   ShoppingBag,
   Menu,
   X,
@@ -189,7 +190,7 @@ export function StoreHeader({
 
 
               <Link href={`/store/${genderSlug}/orders`} aria-label="طلباتي" className="min-w-11 min-h-11 p-2.5 text-[#111111] hover:text-[#B79B6C] transition flex items-center justify-center gap-1.5">
-                <ShoppingBag className="w-[19px] h-[19px] stroke-[1.7]" />
+                <Package className="w-[19px] h-[19px] stroke-[1.7]" />
                 <span className="hidden xl:inline text-xs font-medium">طلباتي</span>
               </Link>
 
