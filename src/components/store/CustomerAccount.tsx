@@ -161,6 +161,8 @@ export function CustomerAccount() {
           onSubmit={submit}
           className="space-y-4 bg-white p-6 border border-[#D8C8B5]"
         >
+          {mode === "login" && (<button type="button" disabled={busy} onClick={() => { window.location.assign("/api/store/customer/auth/google"); }} className="w-full border border-[#111111] bg-white p-3 text-sm disabled:opacity-50">تسجيل الدخول عبر Google</button>)}
+
           {mode === "register" && (
             <label className="block text-sm">
               الاسم (اختياري)
