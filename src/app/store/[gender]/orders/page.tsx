@@ -1,5 +1,6 @@
-import { GuestOrders } from "@/components/store/GuestOrders";
-export default async function Page({ params }: { params: Promise<{gender: string}> }) {
+import { CustomerOrders } from "@/components/store/CustomerOrders";
+
+export default async function Page({ params }: { params: Promise<{ gender: string }> }) {
   const { gender } = await params;
-  return <GuestOrders gender={gender} />;
+  return <CustomerOrders gender={gender} />;
 }

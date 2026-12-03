@@ -4,6 +4,7 @@ import { runTransaction, withDbClient, type DbClient } from "@/db";
 import { ensureGuestSessionToken, getGuestSessionToken } from "@/lib/auth";
 import { calculateShippingIQD, computeProductPricing, getActivePromotions } from "@/lib/pricing";
 import { getStoreSettings } from "@/lib/store-queries";
+import { getCustomerUser } from "@/lib/customer-auth";
 
 export interface CartItemResponse {
   id: number;
@@ -183,6 +184,11 @@ const addSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const account = await getCustomerUser();
+  if (!account) {
+    return NextResponse.json({ error: "يرجى تسجيل الدخول أولاً للتسوق." }, { status: 401 });
+  }
+
   const routeStart = performance.now();
   try {
     const body = await request.json();

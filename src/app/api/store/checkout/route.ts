@@ -4,7 +4,7 @@ import { getDatabaseDriver, queryAll, queryOne, runTransaction } from "@/db";
 import { getGuestSessionToken } from "@/lib/auth";
 import { insertOrderWithUniqueNumber } from "@/lib/order-number";
 import { addOrderAccess, browserTokenOrNew, newOrderSecret, setBrowserToken } from "@/lib/guest-order-access";
-import { getCustomerRefreshToken, getCustomerUser, isSameOriginCustomerRequest } from "@/lib/customer-auth";
+import { getCustomerUser, isSameOriginCustomerRequest } from "@/lib/customer-auth";
 import {
   calculateShippingIQD,
   computeProductPricing,
@@ -36,21 +36,17 @@ const checkoutSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
+    const account = await getCustomerUser();
+    if (!account) {
+      return NextResponse.json({ error: "يرجى تسجيل الدخول قبل إتمام الطلب." }, { status: 401 });
+    }
+
     const token = await getGuestSessionToken();
     if (!token) {
       return NextResponse.json(
         { error: "سلة التسوق فارغة، يرجى إضافة منتجات أولًا." },
         { status: 400 }
       );
-    }
-
-    // Never silently convert an expired customer session into a guest order.
-    const account = await getCustomerUser();
-    if (!account && await getCustomerRefreshToken()) {
-      return NextResponse.json({ error: "انتهت جلسة الحساب، يرجى تجديد تسجيل الدخول قبل تأكيد الطلب." }, { status: 401 });
-    }
-    if (account && !account.email) {
-      return NextResponse.json({ error: "حساب العميل لا يحتوي على بريد إلكتروني صالح." }, { status: 400 });
     }
 
     const body = await request.json();

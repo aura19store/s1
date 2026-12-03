@@ -98,8 +98,6 @@ export function StoreHeader({
                 الرئيسية
               </Link>
 
-              <Link href={`/store/${genderSlug}/orders`} className="text-[#111111]/75 hover:text-[#111111] transition">طلباتي</Link>
-
               {/* Prominent Dynamic Gender Switcher: رجالي | نسائي */}
               <div
                 role="group"
@@ -181,7 +179,7 @@ export function StoreHeader({
                 <Link
                   href={`/store/${genderSlug}/account`}
                   aria-label="حسابي"
-                  className="hidden sm:flex p-2.5 text-[#111111] hover:text-[#B79B6C] transition items-center gap-1.5"
+                  className="flex p-2.5 text-[#111111] hover:text-[#B79B6C] transition items-center gap-1.5"
                 >
                   <UserRound className="w-[19px] h-[19px] stroke-[1.7]" />
                   <span className="hidden xl:inline text-xs font-medium">حسابي</span>
@@ -325,12 +323,6 @@ export function StoreHeader({
               )}
 
               <div className="pt-4 border-t border-[#D8C8B5]/50 space-y-2 text-sm text-[#111111]/75">
-                <Link href={`/store/${genderSlug}/orders`} onClick={() => setMobileMenuOpen(false)} className="block py-2.5">طلباتي</Link>
-                {CUSTOMER_ACCOUNT_VISIBLE && (
-                  <Link href={`/store/${genderSlug}/account`} onClick={() => setMobileMenuOpen(false)} className="block py-2.5">
-                    حسابي
-                  </Link>
-                )}
 
                 <Link
                   href={`/store/${genderSlug}/cart`}
