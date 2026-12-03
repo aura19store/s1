@@ -74,7 +74,7 @@ export function ProductCard({ product }: { product: StoreProductCard }) {
             toggleWishlist(product.id);
           }}
           aria-label={wishlisted ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
-          className={`absolute bottom-2 left-2 sm:bottom-auto sm:top-3 sm:left-3 w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md transition-all ${
+          className={`hidden absolute bottom-2 left-2 sm:bottom-auto sm:top-3 sm:left-3 w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md transition-all ${
             wishlisted
               ? "bg-[#111111] text-[#B79B6C]"
               : "bg-[#F7F4EF]/85 text-[#111111] hover:bg-[#111111] hover:text-[#F7F4EF]"

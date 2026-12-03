@@ -352,7 +352,7 @@ export function ProductDetailClient({
               <button
                 type="button"
                 onClick={() => toggleWishlist(product.id)}
-                className={`w-full py-3.5 border text-sm font-medium transition flex items-center justify-center gap-2 ${
+                className={`hidden w-full py-3.5 border text-sm font-medium transition flex items-center justify-center gap-2 ${
                   wishlisted
                     ? "border-[#111111] bg-[#EFEAE2] text-[#111111]"
                     : "border-[#D8C8B5] bg-white text-[#111111] hover:border-[#111111]"
