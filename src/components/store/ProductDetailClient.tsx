@@ -13,6 +13,7 @@ import {
   ChevronDown,
   Check,
   Sparkles,
+  Share2,
 } from "lucide-react";
 import { useStore } from "./StoreProvider";
 import { ProductCard } from "./ProductCard";
@@ -63,6 +64,19 @@ export function ProductDetailClient({
     const variantParts = [selectedColor, selectedSize].filter(Boolean);
     await addToCart(product.id, quantity, variantParts.join(" • "), true);
     setAdding(false);
+  };
+
+  const handleShare = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: product.name, text: product.name, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // User cancelled sharing or clipboard is unavailable.
+    }
   };
 
   return (
@@ -348,6 +362,16 @@ export function ProductDetailClient({
                   </span>
                 </button>
               </div>
+
+              <button
+                type="button"
+                onClick={handleShare}
+                aria-label="مشاركة المنتج"
+                className="w-full py-3.5 border border-[#D8C8B5] bg-white text-[#111111] hover:border-[#111111] text-sm font-medium transition flex items-center justify-center gap-2"
+              >
+                <Share2 className="w-4 h-4" />
+                <span>مشاركة المنتج</span>
+              </button>
 
               <button
                 type="button"
