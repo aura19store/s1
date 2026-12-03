@@ -72,7 +72,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ac
       const { data, error } = await client.auth.signUp({
         email: parsed.data.email,
         password: parsed.data.password,
-        options: { data: { display_name: parsed.data.name || "" } },
+        options: { emailRedirectTo: "https://aura.astore.workers.dev/account/confirm-email", data: { display_name: parsed.data.name || "" } },
       });
       if (error) {
         if (error.code === "user_already_exists" || error.code === "email_exists") return fail("هذا البريد الإلكتروني مستخدم بالفعل.", 409);
