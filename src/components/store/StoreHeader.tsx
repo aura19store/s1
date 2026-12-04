@@ -17,6 +17,7 @@ import { useStore } from "./StoreProvider";
 import { formatIQD } from "@/lib/format";
 import { CUSTOMER_ACCOUNT_VISIBLE } from "@/lib/customer-account-visibility";
 import type { CategoryItem, GenderItem } from "@/lib/store-queries";
+import { MobileBottomNav } from "./MobileBottomNav";
 
 export function StoreHeader({
   genderSlug,
@@ -50,7 +51,7 @@ export function StoreHeader({
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="فتح القائمة"
-                className="lg:hidden min-w-11 min-h-11 p-2 -mr-2 text-[#111111] hover:text-[#B79B6C] transition"
+                className="hidden lg:hidden min-w-11 min-h-11 p-2 -mr-2 text-[#111111] hover:text-[#B79B6C] transition"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -157,7 +158,7 @@ export function StoreHeader({
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="البحث"
-                className="min-w-11 min-h-11 p-2.5 text-[#111111] hover:text-[#B79B6C] transition flex items-center justify-center gap-1.5"
+                className="hidden lg:flex min-w-11 min-h-11 p-2.5 text-[#111111] hover:text-[#B79B6C] transition items-center justify-center gap-1.5"
               >
                 <Search className="w-[19px] h-[19px] stroke-[1.7]" />
                 <span className="hidden xl:inline text-xs font-medium">
@@ -169,7 +170,7 @@ export function StoreHeader({
                 <Link
                   href={`/store/${genderSlug}/account`}
                   aria-label="حسابي"
-                  className="flex p-2.5 text-[#111111] hover:text-[#B79B6C] transition items-center gap-1.5"
+                  className="hidden lg:flex p-2.5 text-[#111111] hover:text-[#B79B6C] transition items-center gap-1.5"
                 >
                   <UserRound className="w-[19px] h-[19px] stroke-[1.7]" />
                   <span className="hidden xl:inline text-xs font-medium">حسابي</span>
@@ -178,7 +179,7 @@ export function StoreHeader({
 
 
 
-              <Link href={`/store/${genderSlug}/orders`} aria-label="طلباتي" className="min-w-11 min-h-11 p-2.5 text-[#111111] hover:text-[#B79B6C] transition flex items-center justify-center gap-1.5">
+              <Link href={`/store/${genderSlug}/orders`} aria-label="طلباتي" className="hidden lg:flex min-w-11 min-h-11 p-2.5 text-[#111111] hover:text-[#B79B6C] transition items-center justify-center gap-1.5">
                 <Package className="w-[19px] h-[19px] stroke-[1.7]" />
                 <span className="hidden xl:inline text-xs font-medium">طلباتي</span>
               </Link>
@@ -203,6 +204,8 @@ export function StoreHeader({
           </div>
         </div>
       </header>
+
+      <MobileBottomNav genderSlug={genderSlug} genders={genders} />
 
       {/* Mobile RTL Navigation Drawer */}
       {mobileMenuOpen && (

@@ -45,7 +45,7 @@ export default async function GenderStoreLayout({
           logoUrl={settings.logo_url}
           freeShippingThreshold={settings.free_shipping_threshold_iqd}
         />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pb-20 lg:pb-0">{children}</main>
         <StoreFooter settings={settings} genderSlug={activeGender.slug} />
         <CartDrawer />
         <SearchModal />
