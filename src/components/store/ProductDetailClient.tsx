@@ -140,7 +140,7 @@ export function ProductDetailClient({
                   key={img.id || i}
                   type="button"
                   onClick={() => setActiveImage(img.url)}
-                  className={`aspect-square bg-[#EFEAE2] overflow-hidden border-2 transition ${
+                  className={`aspect-square bg-[#EFEAE2] overflow-hidden border-2 transition-all duration-200 ease-out active:scale-[0.97] ${
                     activeImage === img.url
                       ? "border-[#111111]"
                       : "border-transparent opacity-70 hover:opacity-100"
@@ -240,7 +240,7 @@ export function ProductDetailClient({
                         key={c.slug}
                         type="button"
                         onClick={() => setSelectedColor(c.value)}
-                        className={`min-h-11 flex items-center gap-2 px-3 py-2 text-xs border transition ${
+                        className={`min-h-11 flex items-center gap-2 px-3 py-2 text-xs border transition-all duration-150 ease-out active:scale-[0.97] ${
                           active
                             ? "border-[#111111] bg-[#111111] text-[#F7F4EF]"
                             : "border-[#D8C8B5] bg-white text-[#111111] hover:border-[#111111]"
@@ -275,7 +275,7 @@ export function ProductDetailClient({
                         key={sz}
                         type="button"
                         onClick={() => setSelectedSize(sz)}
-                        className={`min-h-11 min-w-11 px-4 py-2 text-xs font-medium border transition ${
+                        className={`min-h-11 min-w-11 px-4 py-2 text-xs font-medium border transition-all duration-150 ease-out active:scale-[0.97] ${
                           active
                             ? "border-[#111111] bg-[#111111] text-[#F7F4EF]"
                             : "border-[#D8C8B5] bg-white text-[#111111] hover:border-[#111111]"
@@ -350,7 +350,7 @@ export function ProductDetailClient({
                   type="button"
                   disabled={outOfStock || adding}
                   onClick={handleAddToCart}
-                  className="w-full sm:w-auto sm:flex-1 min-h-13 bg-[#111111] text-[#F7F4EF] hover:bg-[#B79B6C] hover:text-[#111111] disabled:bg-stone-400 disabled:text-white text-sm font-semibold transition flex items-center justify-center gap-2.5"
+                  className="w-full sm:w-auto sm:flex-1 min-h-13 bg-[#111111] text-[#F7F4EF] hover:bg-[#B79B6C] hover:text-[#111111] disabled:bg-stone-400 disabled:text-white text-sm font-semibold transition-all duration-200 ease-out active:scale-[0.98] flex items-center justify-center gap-2.5"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>
@@ -367,7 +367,7 @@ export function ProductDetailClient({
                 type="button"
                 onClick={handleShare}
                 aria-label="مشاركة المنتج"
-                className="w-full py-3.5 border border-[#D8C8B5] bg-white text-[#111111] hover:border-[#111111] text-sm font-medium transition flex items-center justify-center gap-2"
+                className="w-full py-3.5 border border-[#D8C8B5] bg-white text-[#111111] hover:border-[#111111] text-sm font-medium transition-all duration-200 ease-out active:scale-[0.98] flex items-center justify-center gap-2"
               >
                 <Share2 className="w-4 h-4" />
                 <span>مشاركة المنتج</span>
@@ -436,7 +436,7 @@ export function ProductDetailClient({
                     <button
                       type="button"
                       onClick={() => setOpenAccordion(isOpen ? "" : acc.id)}
-                      className="w-full py-4 flex items-center justify-between text-sm font-semibold text-[#111111]"
+                      className="w-full py-4 flex items-center justify-between text-sm font-semibold text-[#111111] transition-colors duration-150 active:opacity-70"
                     >
                       <span>{acc.title}</span>
                       <ChevronDown
