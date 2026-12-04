@@ -83,7 +83,7 @@ export default async function GenderHomePage({
           return (
             <section
               key={sec.id}
-              className="relative min-h-[520px] sm:min-h-[600px] lg:min-h-[660px] bg-[#111111] text-[#F7F4EF] overflow-hidden flex items-end sm:items-center"
+              className="relative min-h-[220px] sm:min-h-[260px] lg:min-h-[280px] bg-[#111111] text-[#F7F4EF] overflow-hidden flex items-center"
             >
               <img
                 src={sec.image_url || "/images/hero-men-banner.jpg"}
@@ -92,8 +92,8 @@ export default async function GenderHomePage({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/85 via-[#111111]/45 to-[#111111]/20 sm:bg-gradient-to-l sm:from-[#111111]/85 sm:via-[#111111]/45 sm:to-transparent" />
 
-              <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10 py-14 sm:py-20">
-                <div className="max-w-xl space-y-5 animate-aura-fade-up">
+              <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10 py-7 sm:py-9">
+                <div className="max-w-xl space-y-3 sm:space-y-4 animate-aura-fade-up">
                   {sec.subtitle && (
                     <div className="inline-flex items-center gap-3 text-xs text-[#B79B6C] tracking-wider">
                       <span className="w-8 h-[1px] bg-[#B79B6C]" />
@@ -101,7 +101,7 @@ export default async function GenderHomePage({
                     </div>
                   )}
 
-                  <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[64px] leading-[1.15] text-[#F7F4EF]">
+                  <h1 className="font-editorial text-2xl sm:text-4xl lg:text-5xl leading-[1.15] text-[#F7F4EF]">
                     {sec.title}
                   </h1>
 
