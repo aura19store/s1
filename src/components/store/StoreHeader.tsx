@@ -41,17 +41,6 @@ export function StoreHeader({
 
   return (
     <>
-      {/* Subtle Top Free Shipping Strip */}
-      <div className="bg-[#111111] text-[#F7F4EF] text-xs py-2 px-4 text-center tracking-wide border-b border-[#B79B6C]/20">
-        <span>
-          شحن مجاني لجميع محافظات العراق الـ18 للطلبات بقيمة{" "}
-          <strong className="text-[#B79B6C] font-semibold">
-            {formatIQD(freeShippingThreshold)}
-          </strong>{" "}
-          أو أكثر • توصيل خلال 1-2 يوم عمل
-        </span>
-      </div>
-
       <header className="sticky top-0 z-40 bg-[#F7F4EF]/95 backdrop-blur-md border-b border-[#D8C8B5]/60 transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="h-18 sm:h-20 flex items-center justify-between gap-3">
