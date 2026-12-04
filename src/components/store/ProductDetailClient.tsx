@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   Heart,
-  Star,
   Plus,
   Minus,
   ShoppingBag,
@@ -166,32 +165,10 @@ export function ProductDetailClient({
               <span>رمز القطعة: {product.sku}</span>
             </div>
 
-            {/* Title & Rating */}
             <div className="order-1 lg:order-none space-y-3">
               <h1 className="font-editorial text-xl sm:text-2xl text-[#111111] leading-snug">
                 {product.name}
               </h1>
-
-              <div className="flex items-center gap-3 text-xs">
-                <div className="flex items-center gap-1 text-[#B79B6C]">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-3 h-3 ${
-                        i < Math.round(product.rating)
-                          ? "fill-[#B79B6C]"
-                          : "text-[#D8C8B5]"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="font-semibold text-[#111111]">
-                  {product.rating.toFixed(1)}
-                </span>
-                <span className="text-[#111111]/55">
-                  ({product.review_count} تقييم)
-                </span>
-              </div>
             </div>
 
             {/* Price in IQD */}
