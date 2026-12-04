@@ -27,10 +27,6 @@ export function StoreFooter({
           )}
         </div>
 
-        <div className="mt-7 border-t border-[#F7F4EF]/10 pt-4 text-center text-xs text-[#D8C8B5]/70">
-          <p>© 2026 {settings.store_name}. جميع الحقوق محفوظة.</p>
-          <p className="mt-1.5">العراق • الدينار العراقي (د.ع)</p>
-        </div>
       </div>
     </footer>
   );
