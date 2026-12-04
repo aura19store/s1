@@ -162,7 +162,7 @@ export function CartDrawer() {
                               updateCartQty(item.id, item.quantity - 1)
                             }
                             aria-label="تقليل الكمية"
-                            className="w-11 h-11 flex items-center justify-center text-[#111111] hover:bg-[#F7F4EF]"
+                            className="w-11 h-11 flex items-center justify-center text-[#111111] hover:bg-[#F7F4EF] transition-all duration-150 ease-out active:scale-[0.92]"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
@@ -176,7 +176,7 @@ export function CartDrawer() {
                               updateCartQty(item.id, item.quantity + 1)
                             }
                             aria-label="زيادة الكمية"
-                            className="w-11 h-11 flex items-center justify-center text-[#111111] hover:bg-[#F7F4EF] disabled:opacity-35"
+                            className="w-11 h-11 flex items-center justify-center text-[#111111] hover:bg-[#F7F4EF] disabled:opacity-35 transition-all duration-150 ease-out active:scale-[0.92]"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
