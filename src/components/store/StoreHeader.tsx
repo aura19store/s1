@@ -301,12 +301,12 @@ export function StoreHeader({
                         key={cat.id}
                         href={`/store/${genderSlug}/category/${cat.slug}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-3 py-1.5 text-sm text-[#111111]/85 hover:text-[#111111]"
+                        className="flex items-center gap-2 py-1 text-xs text-[#111111]/85 hover:text-[#111111]"
                       >
                         <img
                           src={cat.image_url}
                           alt={cat.name}
-                          className="w-8 h-8 rounded-full object-cover border border-[#D8C8B5]"
+                          className="w-6 h-6 rounded-full object-cover border border-[#D8C8B5]"
                         />
                         <span>{cat.name}</span>
                       </Link>

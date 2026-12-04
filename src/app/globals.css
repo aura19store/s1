@@ -112,7 +112,7 @@ textarea {
 html[data-aura-boot] .aura-arrival {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
   overflow: hidden; pointer-events: none; font-family: "IBM Plex Sans Arabic", sans-serif;
-  background: radial-gradient(ellipse at 50% 35%, #faf5ec 0%, #e9dfd0 56%, #d8c6b1 100%);
+  background: #111111;
   animation: aura-scene-exit 1.35s ease-in-out both;
 }
 .aura-arrival-scene { position: relative; width: min(100vw, 980px); height: min(100svh, 760px); overflow: hidden; }

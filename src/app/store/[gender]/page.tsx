@@ -155,14 +155,14 @@ export default async function GenderHomePage({
                 </Link>
               </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-5 sm:gap-7">
+              <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-5">
                 {categories.map((cat) => (
                   <Link
                     key={cat.id}
                     href={`/store/${gender.slug}/category/${cat.slug}`}
                     className="group flex flex-col items-center text-center"
                   >
-                    <div className="relative w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 rounded-full p-1.5 border border-[#D8C8B5] group-hover:border-[#B79B6C] transition-all duration-500 bg-[#EFEAE2] mb-3.5 shadow-xs group-hover:shadow-md group-hover:-translate-y-1">
+                    <div className="relative w-[72px] h-[72px] sm:w-24 sm:h-24 lg:w-30 lg:h-30 rounded-full p-1 border border-[#D8C8B5] group-hover:border-[#B79B6C] transition-all duration-500 bg-[#EFEAE2] mb-2 shadow-xs group-hover:shadow-md group-hover:-translate-y-1">
                       <div className="w-full h-full rounded-full overflow-hidden">
                         <img
                           src={cat.image_url || "/images/brand-story.jpg"}
@@ -172,7 +172,7 @@ export default async function GenderHomePage({
                         />
                       </div>
                     </div>
-                    <span className="text-sm sm:text-[15px] font-medium text-[#111111] group-hover:text-[#B79B6C] transition">
+                    <span className="text-xs sm:text-sm font-medium text-[#111111] group-hover:text-[#B79B6C] transition">
                       {cat.name}
                     </span>
                     <span className="text-[11px] text-[#111111]/50 mt-0.5">
