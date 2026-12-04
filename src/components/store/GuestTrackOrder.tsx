@@ -37,27 +37,27 @@ export function GuestTrackOrder({ gender }: { gender: string }) {
   }
 
   return (
-    <main className="max-w-3xl mx-auto px-4 py-10 space-y-6" dir="rtl">
+    <main className="max-w-3xl mx-auto px-3 py-7 sm:px-5 sm:py-8 space-y-5" dir="rtl">
       <div>
-        <h1 className="font-editorial text-3xl">تتبع طلب</h1>
-        <p className="text-sm mt-2 text-[#111111]/65">
+        <h1 className="font-editorial text-2xl">تتبع طلب</h1>
+        <p className="text-xs mt-1.5 text-[#111111]/65">
           أدخل بيانات التتبع التي حصلت عليها عند إتمام الطلب.
         </p>
       </div>
-      <form onSubmit={track} className="bg-white border border-[#D8C8B5] p-5 sm:p-7 space-y-4">
-        <label className="block text-sm">
+      <form onSubmit={track} className="bg-white border border-[#D8C8B5] p-4 sm:p-5 space-y-3">
+        <label className="block text-xs">
           رقم الطلب
           <input
             required
             maxLength={80}
             value={number}
             onChange={e => setNumber(e.target.value)}
-            className="block w-full border border-[#D8C8B5] p-3 mt-1"
+            className="block w-full border border-[#D8C8B5] px-3 py-2.5 mt-1"
             dir="ltr"
             autoComplete="off"
           />
         </label>
-        <label className="block text-sm">
+        <label className="block text-xs">
           رمز التتبع
           <input
             required
@@ -65,7 +65,7 @@ export function GuestTrackOrder({ gender }: { gender: string }) {
             type="password"
             value={secret}
             onChange={e => setSecret(e.target.value)}
-            className="block w-full border border-[#D8C8B5] p-3 mt-1"
+            className="block w-full border border-[#D8C8B5] px-3 py-2.5 mt-1"
             dir="ltr"
             autoComplete="off"
           />
@@ -74,7 +74,7 @@ export function GuestTrackOrder({ gender }: { gender: string }) {
         <button
           type="submit"
           disabled={busy}
-          className="min-h-11 w-full sm:w-auto bg-[#111111] text-white px-6 disabled:opacity-50"
+          className="min-h-11 w-full sm:w-auto bg-[#111111] text-white px-5 disabled:opacity-50"
         >
           {busy ? "جارٍ التحقق..." : "تتبع الطلب"}
         </button>

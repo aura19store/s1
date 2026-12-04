@@ -85,22 +85,22 @@ export function CustomerOrders({ gender }: { gender: string }) {
   );
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10" dir="rtl">
-      <header className="mb-7">
-        <p className="mb-2 text-xs font-medium tracking-[0.18em] text-[#8A7865]">
+    <main className="mx-auto max-w-5xl px-3 py-6 sm:px-5 sm:py-8" dir="rtl">
+      <header className="mb-5">
+        <p className="mb-1.5 text-[11px] font-medium tracking-[0.18em] text-[#8A7865]">
           AURA
         </p>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-editorial text-3xl text-[#111111] sm:text-4xl">
+            <h1 className="font-editorial text-2xl text-[#111111] sm:text-2xl">
               طلباتي
             </h1>
-            <p className="mt-2 text-sm text-[#6F665D]">
+            <p className="mt-1.5 text-xs text-[#6F665D]">
               تابع حالة طلباتك وتفاصيلها من مكان واحد.
             </p>
           </div>
           {!loading && !error && (
-            <span className="text-sm text-[#6F665D]">
+            <span className="text-xs text-[#6F665D]">
               {orders.length} {orders.length === 1 ? "طلب" : "طلبات"}
             </span>
           )}
@@ -108,7 +108,7 @@ export function CustomerOrders({ gender }: { gender: string }) {
       </header>
 
       {error ? (
-        <section className="border border-[#D8C8B5] bg-white p-6">
+        <section className="border border-[#D8C8B5] bg-white p-5">
           <p className="text-sm text-red-700" role="alert">
             {error}
           </p>
@@ -120,11 +120,11 @@ export function CustomerOrders({ gender }: { gender: string }) {
           </Link>
         </section>
       ) : loading ? (
-        <section className="border border-[#D8C8B5] bg-white p-6">
+        <section className="border border-[#D8C8B5] bg-white p-5">
           <p className="text-sm text-[#6F665D]">جارٍ تحميل الطلبات...</p>
         </section>
       ) : orders.length === 0 ? (
-        <section className="border border-[#D8C8B5] bg-white p-8 text-center">
+        <section className="border border-[#D8C8B5] bg-white p-5 text-center">
           <h2 className="text-lg font-semibold text-[#111111]">
             لا توجد طلبات بعد
           </h2>
@@ -136,7 +136,7 @@ export function CustomerOrders({ gender }: { gender: string }) {
         <>
           <nav
             aria-label="حالات الطلبات"
-            className="mb-5 overflow-x-auto border-b border-[#D8C8B5]"
+            className="mb-4 overflow-x-auto border-b border-[#D8C8B5]"
           >
             <div className="flex min-w-max gap-1">
               {TABS.map((tab) => (
@@ -144,14 +144,14 @@ export function CustomerOrders({ gender }: { gender: string }) {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`min-h-11 border-b-2 px-4 text-sm transition ${
+                  className={`min-h-11 border-b-2 px-3 text-xs transition ${
                     activeTab === tab.id
                       ? "border-[#111111] font-semibold text-[#111111]"
                       : "border-transparent text-[#756B61] hover:text-[#111111]"
                   }`}
                 >
                   {tab.label}
-                  <span className="mr-2 text-xs text-[#9A8E82]">
+                  <span className="mr-1.5 text-[11px] text-[#9A8E82]">
                     {counts[tab.id]}
                   </span>
                 </button>
@@ -162,20 +162,20 @@ export function CustomerOrders({ gender }: { gender: string }) {
           <section className="overflow-hidden border border-[#D8C8B5] bg-white">
             <ul className="divide-y divide-[#E8DED3]">
               {filteredOrders.length === 0 ? (
-                <li className="p-8 text-center text-sm text-[#6F665D]">
+                <li className="p-6 text-center text-sm text-[#6F665D]">
                   لا توجد طلبات بهذه الحالة.
                 </li>
               ) : (
                 filteredOrders.map((order) => (
-                  <li key={order.order_number} className="p-4 sm:p-5">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <li key={order.order_number} className="p-3.5 sm:p-4">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <h2 className="font-semibold text-[#111111]">
                             الطلب #{order.order_number}
                           </h2>
                           <span
-                            className={`inline-flex rounded-full border px-2.5 py-1 text-xs ${
+                            className={`inline-flex rounded-full border px-2 py-0.5 text-[11px] ${
                               STATUS_STYLES[order.status] ||
                               "border-[#D8C8B5] bg-[#F7F4EF] text-[#5F564D]"
                             }`}
@@ -184,7 +184,7 @@ export function CustomerOrders({ gender }: { gender: string }) {
                               "غير متاحة"}
                           </span>
                         </div>
-                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#756B61]">
+                        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#756B61]">
                           <span>
                             {new Date(order.created_at).toLocaleDateString(
                               "ar-IQ",
@@ -196,7 +196,7 @@ export function CustomerOrders({ gender }: { gender: string }) {
 
                       <Link
                         href={`/store/${gender}/orders/${encodeURIComponent(order.order_number)}`}
-                        className="inline-flex min-h-10 shrink-0 items-center justify-center border border-[#111111] px-5 text-sm font-medium text-[#111111] transition hover:bg-[#111111] hover:text-[#F7F4EF]"
+                        className="inline-flex min-h-10 shrink-0 items-center justify-center border border-[#111111] px-4 text-xs font-medium text-[#111111] transition hover:bg-[#111111] hover:text-[#F7F4EF]"
                       >
                         عرض الطلب
                       </Link>

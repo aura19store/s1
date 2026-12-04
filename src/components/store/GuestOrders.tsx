@@ -41,9 +41,9 @@ export function GuestOrders({ gender }: { gender: string }) {
   }, []);
 
   return (
-    <main className="max-w-4xl mx-auto px-4 py-10 space-y-8" dir="rtl">
+    <main className="max-w-4xl mx-auto px-3 py-7 sm:px-4 sm:py-8 space-y-6" dir="rtl">
       <div>
-        <h1 className="font-editorial text-3xl">طلباتي</h1>
+        <h1 className="font-editorial text-2xl">طلباتي</h1>
       </div>
 
       <section>
@@ -52,21 +52,21 @@ export function GuestOrders({ gender }: { gender: string }) {
       ) : loading ? (
         <p>جاري تحميل الطلبات…</p>
       ) : orders.length === 0 ? (
-        <div className="space-y-4">
+        <div className="space-y-3">
           <p>لا توجد طلبات. يمكنك تتبع طلب باستخدام رقم الطلب ورمز التتبع.</p>
           <Link
-            className="inline-flex min-h-11 items-center justify-center bg-[#111111] text-[#F7F4EF] px-5"
+            className="inline-flex min-h-11 items-center justify-center bg-[#111111] text-[#F7F4EF] px-4"
             href={`/store/${gender}/track-order`}
           >
             تتبع طلب برقم الطلب ورمز التتبع
           </Link>
         </div>
       ) : (
-        <ul className="grid sm:grid-cols-2 gap-4">
+        <ul className="grid sm:grid-cols-2 gap-3">
           {orders.map((order) => (
             <li
               key={order.order_number}
-              className="bg-white border border-[#D8C8B5] p-5 space-y-3"
+              className="bg-white border border-[#D8C8B5] p-4 space-y-2.5"
             >
               <h2 className="font-semibold">
                 الطلب #{order.order_number}

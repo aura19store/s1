@@ -80,11 +80,11 @@ export function ProductDetailClient({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-7 sm:py-9">
       {/* Breadcrumb */}
       <nav
         aria-label="مسار التنقل"
-        className="text-xs text-[#111111]/55 mb-6 flex flex-wrap items-center gap-2"
+        className="text-[11px] text-[#111111]/55 mb-4 flex flex-wrap items-center gap-2"
       >
         <Link href={`/store/${product.gender_slug}`} className="hover:text-[#111111]">
           الرئيسية
@@ -112,9 +112,9 @@ export function ProductDetailClient({
       </nav>
 
       {/* Main 2-Column Product Showcase */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
         {/* Right Column (RTL start): Large Images Gallery */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-2">
           <div className="relative aspect-[4/5] bg-[#EFEAE2] overflow-hidden border border-[#D8C8B5]/40">
             <img
               src={activeImage}
@@ -122,19 +122,19 @@ export function ProductDetailClient({
               className="w-full h-full object-contain lg:object-cover"
             />
             {product.has_discount && product.discount_percent > 0 && (
-              <span className="absolute top-4 right-4 px-3 py-1.5 bg-[#B79B6C] text-[#111111] text-xs font-bold">
+              <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#B79B6C] text-[#111111] text-xs font-bold">
                 خصم {product.discount_percent}٪
               </span>
             )}
             {product.is_limited_edition && (
-              <span className="absolute top-4 left-4 px-3 py-1.5 bg-[#111111] text-[#B79B6C] text-xs font-medium border border-[#B79B6C]/40">
+              <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#111111] text-[#B79B6C] text-xs font-medium border border-[#B79B6C]/40">
                 إصدار محدود
               </span>
             )}
           </div>
 
           {images.length > 1 && (
-            <div className="grid grid-cols-4 sm:grid-cols-5 gap-3">
+            <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
               {images.map((img, i) => (
                 <button
                   key={img.id || i}
@@ -159,16 +159,16 @@ export function ProductDetailClient({
 
         {/* Left Column: Product Information & Purchase Controls */}
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28 flex flex-col gap-6">
+          <div className="lg:sticky lg:top-24 flex flex-col gap-4">
             {/* Category & SKU */}
-            <div className="order-6 lg:order-none flex flex-wrap items-center justify-between gap-2 text-xs text-[#111111]/55">
+            <div className="order-6 lg:order-none flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#111111]/55">
               <span>{product.category_name || genderLabel}</span>
               <span>رمز القطعة: {product.sku}</span>
             </div>
 
             {/* Title & Rating */}
             <div className="order-1 lg:order-none space-y-3">
-              <h1 className="font-editorial text-3xl sm:text-4xl text-[#111111] leading-snug">
+              <h1 className="font-editorial text-xl sm:text-2xl text-[#111111] leading-snug">
                 {product.name}
               </h1>
 
@@ -177,7 +177,7 @@ export function ProductDetailClient({
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-3.5 h-3.5 ${
+                      className={`w-3 h-3 ${
                         i < Math.round(product.rating)
                           ? "fill-[#B79B6C]"
                           : "text-[#D8C8B5]"
@@ -195,13 +195,13 @@ export function ProductDetailClient({
             </div>
 
             {/* Price in IQD */}
-            <div className="order-2 lg:order-none py-4 border-y border-[#D8C8B5]/60 space-y-1.5">
+            <div className="order-2 lg:order-none py-3 border-y border-[#D8C8B5]/60 space-y-1.5">
               <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-2xl sm:text-3xl font-bold text-[#111111]">
+                <span className="text-xl sm:text-2xl font-bold text-[#111111]">
                   {formatIQD(product.final_price)}
                 </span>
                 {product.has_discount && (
-                  <span className="text-base text-[#111111]/45 line-through">
+                  <span className="text-sm text-[#111111]/45 line-through">
                     {formatIQD(product.original_price)}
                   </span>
                 )}
@@ -219,20 +219,20 @@ export function ProductDetailClient({
             </div>
 
             {/* Description */}
-            <p className="order-7 lg:order-none text-sm text-[#111111]/80 leading-loose">
+            <p className="order-7 lg:order-none text-[13px] text-[#111111]/80 leading-relaxed">
               {product.description}
             </p>
 
             {/* Color Selector */}
             {product.colors.length > 0 && (
               <div className="order-3 lg:order-none">
-                <p className="text-xs font-semibold text-[#111111] mb-2.5">
+                <p className="text-xs font-semibold text-[#111111] mb-2">
                   اللون:{" "}
                   <span className="font-normal text-[#B79B6C]">
                     {selectedColor}
                   </span>
                 </p>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {product.colors.map((c) => {
                     const active = selectedColor === c.value;
                     return (
@@ -320,7 +320,7 @@ export function ProductDetailClient({
             {/* Quantity + Add to Cart + Wishlist */}
             <div className="order-5 lg:order-none space-y-3 pt-1">
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                <div className="flex items-center justify-between w-full sm:w-auto border border-[#D8C8B5] bg-white h-13">
+                <div className="flex items-center justify-between w-full sm:w-auto border border-[#D8C8B5] bg-white h-12">
                   <button
                     type="button"
                     disabled={outOfStock || quantity <= 1}
@@ -330,7 +330,7 @@ export function ProductDetailClient({
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-11 text-center text-sm font-semibold">
+                  <span className="w-11 text-center text-[13px] font-semibold">
                     {quantity}
                   </span>
                   <button
@@ -350,7 +350,7 @@ export function ProductDetailClient({
                   type="button"
                   disabled={outOfStock || adding}
                   onClick={handleAddToCart}
-                  className="w-full sm:w-auto sm:flex-1 min-h-13 bg-[#111111] text-[#F7F4EF] hover:bg-[#B79B6C] hover:text-[#111111] disabled:bg-stone-400 disabled:text-white text-sm font-semibold transition-all duration-200 ease-out active:scale-[0.98] flex items-center justify-center gap-2.5"
+                  className="w-full sm:w-auto sm:flex-1 min-h-12 bg-[#111111] text-[#F7F4EF] hover:bg-[#B79B6C] hover:text-[#111111] disabled:bg-stone-400 disabled:text-white text-sm font-semibold transition-all duration-200 ease-out active:scale-[0.98] flex items-center justify-center gap-2.5"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>
@@ -367,7 +367,7 @@ export function ProductDetailClient({
                 type="button"
                 onClick={handleShare}
                 aria-label="مشاركة المنتج"
-                className="w-full py-3.5 border border-[#D8C8B5] bg-white text-[#111111] hover:border-[#111111] text-sm font-medium transition-all duration-200 ease-out active:scale-[0.98] flex items-center justify-center gap-2"
+                className="w-full py-3 border border-[#D8C8B5] bg-white text-[#111111] hover:border-[#111111] text-sm font-medium transition-all duration-200 ease-out active:scale-[0.98] flex items-center justify-center gap-2"
               >
                 <Share2 className="w-4 h-4" />
                 <span>مشاركة المنتج</span>
@@ -395,7 +395,7 @@ export function ProductDetailClient({
 
             {/* Trust Strip */}
             <div className="order-9 lg:order-none grid grid-cols-2 gap-3 pt-2 text-center text-xs text-[#111111]/75">
-              <div className="bg-white border border-[#D8C8B5]/50 p-3.5 flex flex-col items-center gap-1.5">
+              <div className="bg-white border border-[#D8C8B5]/50 p-3 flex flex-col items-center gap-1.5">
                 <Truck className="w-4 h-4 text-[#B79B6C]" />
                 <span>
                   شحن مجاني من {formatIQD(settings.free_shipping_threshold_iqd)}
@@ -460,11 +460,11 @@ export function ProductDetailClient({
 
       {/* Similar Products */}
       {similar.length > 0 && (
-        <section className="mt-20 pt-14 border-t border-[#D8C8B5]/60">
-          <h2 className="font-editorial text-2xl sm:text-3xl text-[#111111] mb-8">
+        <section className="mt-14 pt-10 border-t border-[#D8C8B5]/60">
+          <h2 className="font-editorial text-xl sm:text-2xl text-[#111111] mb-6">
             منتجات مشابهة
           </h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {similar.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}
@@ -474,8 +474,8 @@ export function ProductDetailClient({
 
       {/* May Also Like */}
       {alsoLike.length > 0 && (
-        <section className="mt-16 pt-14 border-t border-[#D8C8B5]/60">
-          <h2 className="font-editorial text-2xl sm:text-3xl text-[#111111] mb-8">
+        <section className="mt-12 pt-10 border-t border-[#D8C8B5]/60">
+          <h2 className="font-editorial text-xl sm:text-2xl text-[#111111] mb-6">
             قد يعجبك أيضًا
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">

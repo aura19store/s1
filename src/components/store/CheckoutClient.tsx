@@ -166,14 +166,14 @@ export function CheckoutClient({
   };
 
   if (trackingFallback) {
-    return <div className="max-w-3xl mx-auto px-4 py-14"><div className="bg-white border border-[#D8C8B5] p-6 space-y-4"><h1 className="text-2xl">تم استلام طلبك بنجاح</h1><p>رقم الطلب: {trackingFallback.number}</p><p>الحالة: تم استلام الطلب</p><p>احفظ رمز التتبع السري في مكان آمن قبل مغادرة الصفحة. ستحتاجه للتتبع من جهاز آخر.</p><p dir="ltr" className="break-all select-all font-mono text-sm">{trackingFallback.secret}</p><button type="button" className="min-h-11 underline block" onClick={async () => { try { await navigator.clipboard.writeText(`${trackingFallback.number}\n${trackingFallback.secret}`); setTrackingCopied(true); } catch { setTrackingCopied(false); } }}>{trackingCopied ? "تم النسخ" : "نسخ بيانات التتبع"}</button><Link className="inline-flex min-h-11 items-center bg-[#111111] text-white px-6" href={`/store/${genderSlug}/order-confirmation/${encodeURIComponent(trackingFallback.number)}`}>متابعة</Link></div></div>;
+    return <div className="max-w-3xl mx-auto px-3 py-8"><div className="bg-white border border-[#D8C8B5] p-5 space-y-3"><h1 className="text-2xl">تم استلام طلبك بنجاح</h1><p>رقم الطلب: {trackingFallback.number}</p><p>الحالة: تم استلام الطلب</p><p>احفظ رمز التتبع السري في مكان آمن قبل مغادرة الصفحة. ستحتاجه للتتبع من جهاز آخر.</p><p dir="ltr" className="break-all select-all font-mono text-sm">{trackingFallback.secret}</p><button type="button" className="min-h-11 underline block" onClick={async () => { try { await navigator.clipboard.writeText(`${trackingFallback.number}\n${trackingFallback.secret}`); setTrackingCopied(true); } catch { setTrackingCopied(false); } }}>{trackingCopied ? "تم النسخ" : "نسخ بيانات التتبع"}</button><Link className="inline-flex min-h-11 items-center bg-[#111111] text-white px-5" href={`/store/${genderSlug}/order-confirmation/${encodeURIComponent(trackingFallback.number)}`}>متابعة</Link></div></div>;
   }
 
   if (cart.items.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center">
-        <div className="bg-white border border-[#D8C8B5]/60 p-10">
-          <h1 className="font-editorial text-3xl text-[#111111] mb-3">
+        <div className="bg-white border border-[#D8C8B5]/60 p-5">
+          <h1 className="font-editorial text-2xl text-[#111111] mb-2">
             سلة التسوق فارغة
           </h1>
           <p className="text-sm text-[#111111]/65 mb-6">
@@ -191,22 +191,22 @@ export function CheckoutClient({
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="pb-6 border-b border-[#D8C8B5]/70 mb-10">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-7 sm:py-9">
+      <div className="pb-5 border-b border-[#D8C8B5]/70 mb-7">
         <p className="text-xs font-medium text-[#B79B6C] mb-1">
           التوصيل لجميع محافظات العراق الـ18 • العملة: الدينار العراقي (د.ع)
         </p>
-        <h1 className="font-editorial text-3xl sm:text-5xl text-[#111111]">
+        <h1 className="font-editorial text-2xl sm:text-3xl text-[#111111]">
           إتمام الطلب
         </h1>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8"
       >
         {/* Customer & Shipping Form */}
-        <div className="lg:col-span-7 space-y-8">
+        <div className="lg:col-span-7 space-y-5">
           {errorMsg && (
             <div className="flex items-start gap-3 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-sm">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
@@ -215,16 +215,16 @@ export function CheckoutClient({
           )}
 
           {/* Section 1: Customer Info */}
-          <section className="bg-white border border-[#D8C8B5]/70 p-6 sm:p-8 space-y-5">
-            <h2 className="font-editorial text-2xl text-[#111111] pb-3 border-b border-[#D8C8B5]/50">
+          <section className="bg-white border border-[#D8C8B5]/70 p-4 sm:p-5 space-y-3">
+            <h2 className="font-editorial text-xl text-[#111111] pb-3 border-b border-[#D8C8B5]/50">
               معلومات العميل والتوصيل
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
                 <label
                   htmlFor="co-name"
-                  className="block text-xs font-semibold text-[#111111] mb-2"
+                  className="block text-[11px] font-semibold text-[#111111] mb-1.5"
                 >
                   الاسم الكامل <span className="text-rose-600">*</span>
                 </label>
@@ -235,7 +235,7 @@ export function CheckoutClient({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="الاسم الثلاثي الكامل"
-                  className="w-full bg-[#F7F4EF]/40 border border-[#D8C8B5] px-4 py-3 text-sm text-[#111111] focus:outline-none focus:border-[#111111] focus:bg-white"
+                  className="w-full bg-[#F7F4EF]/40 border border-[#D8C8B5] px-3 py-2.5 text-[13px] text-[#111111] focus:outline-none focus:border-[#111111] focus:bg-white"
                 />
               </div>
 
@@ -354,7 +354,7 @@ export function CheckoutClient({
           </section>
 
           {/* Section 2: Payment Methods (COD & MasterCard with dynamic UX) */}
-          <section className="bg-white border border-[#D8C8B5]/70 p-6 sm:p-8 space-y-5">
+          <section className="bg-white border border-[#D8C8B5]/70 p-4 sm:p-5 space-y-3">
             <div className="flex items-center gap-2.5 pb-3 border-b border-[#D8C8B5]/50">
               <CreditCard className="w-5 h-5 text-[#B79B6C]" />
               <h2 className="font-editorial text-2xl text-[#111111]">
@@ -362,7 +362,7 @@ export function CheckoutClient({
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {availableMethods.map((method) => {
                 const selected = paymentMethod === method.name;
                 const isCard = isMastercardMethod(method, method.name);
@@ -406,7 +406,7 @@ export function CheckoutClient({
 
             {/* Dynamic MasterCard Instructions — Shown ONLY when MasterCard is selected */}
             {showMastercardPanel && (
-              <div className="bg-[#111111] text-[#F7F4EF] border border-[#B79B6C]/50 p-5 sm:p-6 space-y-4 animate-aura-fade-in">
+              <div className="bg-[#111111] text-[#F7F4EF] border border-[#B79B6C]/50 p-4 sm:p-5 space-y-3 animate-aura-fade-in">
                 <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#F7F4EF]/15">
                   <div className="flex items-center gap-2.5">
                     <CreditCard className="w-5 h-5 text-[#B79B6C]" />
@@ -423,14 +423,14 @@ export function CheckoutClient({
                 </div>
 
                 {/* Card Number + Copy Button */}
-                <div className="bg-[#F7F4EF]/10 border border-[#B79B6C]/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#F7F4EF]/10 border border-[#B79B6C]/40 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="text-[11px] text-[#B79B6C] mb-1">
                       رقم بطاقة ماستر كارد
                     </p>
                     <p
                       dir="ltr"
-                      className="text-xl sm:text-2xl font-bold tracking-[0.14em] text-[#F7F4EF] select-all text-right sm:text-left"
+                      className="text-lg sm:text-xl font-bold tracking-[0.14em] text-[#F7F4EF] select-all text-right sm:text-left"
                     >
                       {cardNumber}
                     </p>
@@ -438,7 +438,7 @@ export function CheckoutClient({
                   <button
                     type="button"
                     onClick={handleCopyCard}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#B79B6C] text-[#111111] hover:bg-[#F7F4EF] text-xs font-semibold transition shrink-0"
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 bg-[#B79B6C] text-[#111111] hover:bg-[#F7F4EF] text-xs font-semibold transition shrink-0"
                   >
                     {copiedCard ? (
                       <>
@@ -477,22 +477,22 @@ export function CheckoutClient({
 
         {/* Order Summary */}
         <div className="lg:col-span-5">
-          <div className="bg-white border border-[#D8C8B5]/70 p-6 sm:p-8 sticky top-28 space-y-6">
+          <div className="bg-white border border-[#D8C8B5]/70 p-4 sm:p-5 sticky top-24 space-y-3">
             <h2 className="font-editorial text-2xl text-[#111111] pb-3 border-b border-[#D8C8B5]/50">
               ملخص الطلب ({cart.itemCount})
             </h2>
 
-            <div className="space-y-4 max-h-80 overflow-y-auto pl-1">
+            <div className="space-y-3 max-h-72 overflow-y-auto pl-1">
               {cart.items.map((item) => {
                 const sectionTag =
                   item.genderName ||
                   (item.genderSlug === "women" ? "نسائي" : "رجالي");
                 return (
-                  <div key={item.id} className="grid grid-cols-[4rem_minmax(0,1fr)] sm:flex items-center gap-3.5">
+                  <div key={item.id} className="grid grid-cols-[4rem_minmax(0,1fr)] sm:flex items-center gap-3">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-16 h-20 object-contain sm:object-cover bg-[#EFEAE2] shrink-0"
+                      className="w-14 h-[70px] object-contain sm:object-cover bg-[#EFEAE2] shrink-0"
                     />
                     <div className="flex-1 min-w-0">
                       <span className="inline-block text-[10px] font-medium px-1.5 py-0.5 bg-[#EFEAE2] text-[#111111]/75 mb-0.5">
@@ -518,7 +518,7 @@ export function CheckoutClient({
               })}
             </div>
 
-            <div className="pt-4 border-t border-[#D8C8B5]/60 space-y-2.5 text-sm">
+            <div className="pt-2.5 border-t border-[#D8C8B5]/60 space-y-2 text-sm">
               <div className="flex justify-between text-[#111111]/75">
                 <span>المجموع الفرعي</span>
                 <span>{formatIQD(cart.subtotalIqd)}</span>
@@ -542,7 +542,7 @@ export function CheckoutClient({
                   )}
                 </span>
               </div>
-              <div className="flex justify-between text-lg font-bold text-[#111111] pt-3 border-t border-[#D8C8B5]/60">
+              <div className="flex justify-between text-base font-bold text-[#111111] pt-3 border-t border-[#D8C8B5]/60">
                 <span>الإجمالي المستحق</span>
                 <span>{formatIQD(previewTotal)}</span>
               </div>
@@ -555,7 +555,7 @@ export function CheckoutClient({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-4 bg-[#111111] text-[#F7F4EF] hover:bg-[#B79B6C] hover:text-[#111111] disabled:opacity-60 text-sm font-semibold transition flex items-center justify-center gap-2.5"
+              className="w-full py-3.5 bg-[#111111] text-[#F7F4EF] hover:bg-[#B79B6C] hover:text-[#111111] disabled:opacity-60 text-sm font-semibold transition flex items-center justify-center gap-2.5"
             >
               {submitting ? (
                 <>

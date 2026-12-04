@@ -33,7 +33,7 @@ export function ProductCard({ product }: { product: StoreProductCard }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[4/5] bg-[#EFEAE2] overflow-hidden mb-3.5">
+      <div className="relative aspect-[4/5] bg-[#EFEAE2] overflow-hidden mb-2.5">
         <Link
           href={`/store/${product.gender_slug}/product/${product.slug}`}
           className="block w-full h-full"
@@ -60,7 +60,7 @@ export function ProductCard({ product }: { product: StoreProductCard }) {
         {/* Badge */}
         {badgeText && (
           <span
-            className={`absolute top-3 right-3 px-2.5 py-1 text-[11px] font-semibold tracking-wide ${badgeStyle}`}
+            className={`absolute top-2 right-2 px-2 py-0.5 text-[10px] font-semibold tracking-wide ${badgeStyle}`}
           >
             {badgeText}
           </span>
@@ -89,24 +89,24 @@ export function ProductCard({ product }: { product: StoreProductCard }) {
       {/* Product Info */}
       <div className="flex flex-col flex-1">
         {product.category_name && (
-          <span className="text-[11px] text-[#111111]/55 mb-1">
+          <span className="text-[10px] text-[#111111]/55 mb-0.5">
             {product.category_name}
           </span>
         )}
         <Link
           href={`/store/${product.gender_slug}/product/${product.slug}`}
-          className="text-sm sm:text-[15px] font-medium text-[#111111] group-hover:text-[#B79B6C] transition sm:line-clamp-2 leading-snug mb-2"
+          className="text-[13px] sm:text-sm font-medium text-[#111111] group-hover:text-[#B79B6C] transition sm:line-clamp-2 leading-snug mb-1.5"
         >
           {product.name}
         </Link>
 
         <div className="mt-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-semibold text-[#111111]">
+            <span className="text-[13px] font-semibold text-[#111111]">
               {formatIQD(product.final_price)}
             </span>
             {product.has_discount && (
-              <span className="text-xs text-[#111111]/45 line-through">
+              <span className="text-[11px] text-[#111111]/45 line-through">
                 {formatIQD(product.original_price)}
               </span>
             )}
@@ -118,7 +118,7 @@ export function ProductCard({ product }: { product: StoreProductCard }) {
                 <span
                   key={c.slug}
                   title={c.value}
-                  className="w-3 h-3 rounded-full border border-[#111111]/20"
+                  className="w-2.5 h-2.5 rounded-full border border-[#111111]/20"
                   style={{ backgroundColor: c.hex }}
                 />
               ))}

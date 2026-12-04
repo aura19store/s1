@@ -34,9 +34,9 @@ export function CartDrawer() {
 
       <aside className="relative z-10 w-full max-w-md bg-[#F7F4EF] h-full shadow-2xl flex flex-col animate-aura-fade-in">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#D8C8B5]/70 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-[#111111] stroke-[1.6]" />
+        <div className="px-4 py-4 border-b border-[#D8C8B5]/70 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <ShoppingBag className="w-4 h-4 text-[#111111] stroke-[1.6]" />
             <h2 className="text-base font-semibold text-[#111111]">
               سلة التسوق ({cart.itemCount})
             </h2>
@@ -47,13 +47,13 @@ export function CartDrawer() {
             aria-label="إغلاق السلة"
             className="p-2 text-[#111111]/70 hover:text-[#111111] transition"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Free Shipping Meter */}
         {cart.items.length > 0 && (
-          <div className="px-6 py-3.5 bg-[#EFEAE2] border-b border-[#D8C8B5]/60">
+          <div className="px-4 py-3 bg-[#EFEAE2] border-b border-[#D8C8B5]/60">
             <div className="flex items-center gap-2 text-xs text-[#111111] mb-2">
               <Truck className="w-4 h-4 text-[#B79B6C] shrink-0" />
               {cart.remainingForFreeShipping > 0 ? (
@@ -81,29 +81,29 @@ export function CartDrawer() {
         )}
 
         {/* Items (Shared Men & Women) */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4">
           {cart.items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <div className="w-16 h-16 rounded-full bg-[#EFEAE2] flex items-center justify-center mb-4">
-                <ShoppingBag className="w-7 h-7 text-[#B79B6C] stroke-[1.5]" />
+            <div className="h-full flex flex-col items-center justify-center text-center py-8">
+              <div className="w-14 h-14 rounded-full bg-[#EFEAE2] flex items-center justify-center mb-3">
+                <ShoppingBag className="w-6 h-6 text-[#B79B6C] stroke-[1.5]" />
               </div>
-              <p className="text-base font-medium text-[#111111] mb-1.5">
+              <p className="text-[13px] font-medium text-[#111111] mb-1.5">
                 سلة التسوق فارغة حاليًا
               </p>
-              <p className="text-sm text-[#111111]/60 mb-6 max-w-xs">
+              <p className="text-sm text-[#111111]/60 mb-5 max-w-xs">
                 اكتشف قطع AURA الفاخرة وأضف ما يعكس أسلوبك وهالتك من القسمين
                 الرجالي والنسائي في سلة واحدة.
               </p>
               <Link
                 href={`/store/${genderSlug}/products`}
                 onClick={() => setCartOpen(false)}
-                className="px-7 py-3 bg-[#111111] text-[#F7F4EF] text-sm font-medium hover:bg-[#111111]/90 transition"
+                className="px-5 py-2.5 bg-[#111111] text-[#F7F4EF] text-sm font-medium hover:bg-[#111111]/90 transition"
               >
                 تصفح المنتجات
               </Link>
             </div>
           ) : (
-            <div className="space-y-5">
+            <div className="space-y-4">
               {cart.items.map((item) => {
                 const sectionTag =
                   item.genderName ||
@@ -111,12 +111,12 @@ export function CartDrawer() {
                 return (
                   <div
                     key={item.id}
-                    className="flex gap-4 pb-5 border-b border-[#D8C8B5]/50"
+                    className="flex gap-3 pb-4 border-b border-[#D8C8B5]/50"
                   >
                     <Link
                       href={`/store/${item.genderSlug}/product/${item.slug}`}
                       onClick={() => setCartOpen(false)}
-                      className="w-20 h-24 bg-[#EFEAE2] shrink-0 overflow-hidden"
+                      className="w-16 h-20 bg-[#EFEAE2] shrink-0 overflow-hidden"
                     >
                       <img
                         src={item.image}
@@ -133,7 +133,7 @@ export function CartDrawer() {
                           <Link
                             href={`/store/${item.genderSlug}/product/${item.slug}`}
                             onClick={() => setCartOpen(false)}
-                            className="block text-sm font-medium text-[#111111] hover:text-[#B79B6C] transition sm:line-clamp-2"
+                            className="block text-[13px] font-medium text-[#111111] hover:text-[#B79B6C] transition sm:line-clamp-2"
                           >
                             {item.name}
                           </Link>
@@ -154,7 +154,7 @@ export function CartDrawer() {
                         </p>
                       )}
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3 mt-2.5">
                         <div className="flex items-center border border-[#D8C8B5] bg-white">
                           <button
                             type="button"
@@ -183,7 +183,7 @@ export function CartDrawer() {
                         </div>
 
                         <div className="text-left">
-                          <p className="text-sm font-semibold text-[#111111]">
+                          <p className="text-[13px] font-semibold text-[#111111]">
                             {formatIQD(item.lineTotal)}
                           </p>
                           {item.hasDiscount && (
@@ -203,8 +203,8 @@ export function CartDrawer() {
 
         {/* Footer Summary */}
         {cart.items.length > 0 && (
-          <div className="px-6 py-5 bg-white border-t border-[#D8C8B5]/80 space-y-3">
-            <div className="space-y-2 text-sm">
+          <div className="px-4 py-4 bg-white border-t border-[#D8C8B5]/80 space-y-2.5">
+            <div className="space-y-1.5 text-xs">
               <div className="flex justify-between text-[#111111]/75">
                 <span>المجموع الفرعي</span>
                 <span>{formatIQD(cart.subtotalIqd)}</span>
@@ -225,7 +225,7 @@ export function CartDrawer() {
                   )}
                 </span>
               </div>
-              <div className="flex justify-between text-base font-bold text-[#111111] pt-2.5 border-t border-[#D8C8B5]/60">
+              <div className="flex justify-between text-sm font-bold text-[#111111] pt-2.5 border-t border-[#D8C8B5]/60">
                 <span>الإجمالي</span>
                 <span>{formatIQD(cart.totalIqd)}</span>
               </div>
@@ -235,7 +235,7 @@ export function CartDrawer() {
               <Link
                 href={`/store/${genderSlug}/checkout`}
                 onClick={() => setCartOpen(false)}
-                className="block w-full py-3.5 bg-[#111111] text-[#F7F4EF] text-center text-sm font-semibold hover:bg-[#111111]/90 transition"
+                className="block w-full py-3 bg-[#111111] text-[#F7F4EF] text-center text-[13px] font-semibold hover:bg-[#111111]/90 transition"
               >
                 إتمام الطلب
               </Link>

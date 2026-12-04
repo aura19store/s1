@@ -27,16 +27,16 @@ function AccountSection({
       open={defaultOpen}
       className="group border-b border-[#D8C8B5] last:border-b-0"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 transition-colors hover:bg-[#F7F4EF] md:px-8">
-        <span className="font-editorial text-xl">{title}</span>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-[#F7F4EF] md:px-6">
+        <span className="font-editorial text-lg">{title}</span>
 
         <ChevronDown
-          className="h-5 w-5 shrink-0 text-[#111111]/55 transition-transform duration-300 group-open:rotate-180"
+          className="h-4 w-4 shrink-0 text-[#111111]/55 transition-transform duration-300 group-open:rotate-180"
           strokeWidth={1.5}
         />
       </summary>
 
-      <div className="border-t border-[#D8C8B5]/60 bg-white px-6 py-6 md:px-8">
+      <div className="border-t border-[#D8C8B5]/60 bg-white px-6 py-6 md:px-6">
         {children}
       </div>
     </details>
@@ -184,7 +184,7 @@ export function CustomerAccount({
   if (loading) {
     return (
       <div
-        className="mx-auto max-w-5xl px-6 py-20 text-sm"
+        className="mx-auto max-w-5xl px-4 py-9 text-sm"
         dir="rtl"
       >
         جاري تحميل الحساب...
@@ -195,20 +195,20 @@ export function CustomerAccount({
   if (!data) {
     return (
       <div
-        className="mx-auto max-w-md px-6 py-16"
+        className="mx-auto max-w-md px-4 py-9"
         dir="rtl"
       >
-        <h1 className="mb-3 font-editorial text-3xl">
+        <h1 className="mb-2 font-editorial text-xl">
           حسابي
         </h1>
 
-        <p className="mb-7 text-sm text-[#111111]/65">
+        <p className="mb-5 text-xs text-[#111111]/65">
           سجّل الدخول للوصول إلى حسابك.
         </p>
 
         <form
           onSubmit={submit}
-          className="space-y-4 border border-[#D8C8B5] bg-white p-6"
+          className="space-y-3 border border-[#D8C8B5] bg-white p-5"
         >
           {mode === "login" && (
             <button
@@ -219,7 +219,7 @@ export function CustomerAccount({
                   "/api/store/customer/auth/google"
                 );
               }}
-              className="w-full border border-[#111111] bg-white p-3 text-sm disabled:opacity-50"
+              className="w-full border border-[#111111] bg-white px-3 py-2.5 text-xs disabled:opacity-50"
             >
               تسجيل الدخول عبر Google
             </button>
@@ -235,7 +235,7 @@ export function CustomerAccount({
                   setName(event.target.value)
                 }
                 maxLength={100}
-                className="mt-2 w-full border border-[#D8C8B5] p-3"
+                className="mt-1.5 w-full border border-[#D8C8B5] px-3 py-2.5"
               />
             </label>
           )}
@@ -251,7 +251,7 @@ export function CustomerAccount({
                 setEmail(event.target.value)
               }
               autoComplete="email"
-              className="mt-2 w-full border border-[#D8C8B5] p-3"
+              className="mt-1.5 w-full border border-[#D8C8B5] px-3 py-2.5"
             />
           </label>
 
@@ -273,7 +273,7 @@ export function CustomerAccount({
                     ? "new-password"
                     : "current-password"
                 }
-                className="mt-2 w-full border border-[#D8C8B5] p-3"
+                className="mt-1.5 w-full border border-[#D8C8B5] px-3 py-2.5"
               />
             </label>
           )}
@@ -286,7 +286,7 @@ export function CustomerAccount({
 
           <button
             disabled={busy}
-            className="w-full bg-[#111111] p-3 text-sm text-[#F7F4EF] disabled:opacity-50"
+            className="w-full bg-[#111111] px-3 py-2.5 text-xs text-[#F7F4EF] disabled:opacity-50"
           >
             {mode === "login"
               ? "تسجيل الدخول"
@@ -295,7 +295,7 @@ export function CustomerAccount({
                 : "إرسال رابط الاستعادة"}
           </button>
 
-          <div className="flex flex-wrap gap-4 text-xs underline">
+          <div className="flex flex-wrap gap-3 text-xs underline">
             <button
               type="button"
               onClick={() => {
@@ -350,19 +350,19 @@ export function CustomerAccount({
 
   return (
     <div
-      className="mx-auto max-w-4xl px-6 py-12 md:py-16"
+      className="mx-auto max-w-4xl px-4 py-8 md:py-10"
       dir="rtl"
     >
-      <div className="mb-8">
+      <div className="mb-6">
         <p className="mb-2 text-xs tracking-[0.2em] text-[#111111]/45">
           AURA
         </p>
 
-        <h1 className="font-editorial text-4xl md:text-5xl">
+        <h1 className="font-editorial text-2xl md:text-3xl">
           حسابي
         </h1>
 
-        <p className="mt-3 text-sm leading-7 text-[#111111]/60">
+        <p className="mt-2 text-xs leading-6 text-[#111111]/60">
           معلومات حسابك وتفاصيل المتجر والخدمات.
         </p>
       </div>
@@ -370,15 +370,15 @@ export function CustomerAccount({
       {message && (
         <p
           role="status"
-          className="mb-6 border border-[#D8C8B5] bg-white px-5 py-4 text-sm"
+          className="mb-5 border border-[#D8C8B5] bg-white px-4 py-3 text-xs"
         >
           {message}
         </p>
       )}
 
       <section className="overflow-hidden border border-[#D8C8B5] bg-white">
-        <div className="border-b border-[#D8C8B5] bg-[#F7F4EF] px-6 py-5 md:px-8">
-          <h2 className="font-editorial text-2xl">
+        <div className="border-b border-[#D8C8B5] bg-[#F7F4EF] px-6 py-5 md:px-6">
+          <h2 className="font-editorial text-xl">
             معلومات الحساب
           </h2>
 
@@ -388,7 +388,7 @@ export function CustomerAccount({
         </div>
 
         <div className="divide-y divide-[#D8C8B5]/60">
-          <div className="px-6 py-5 md:px-8">
+          <div className="px-6 py-5 md:px-6">
             <p className="text-xs text-[#111111]/45">
               الاسم
             </p>
@@ -398,7 +398,7 @@ export function CustomerAccount({
             </p>
           </div>
 
-          <div className="px-6 py-5 md:px-8">
+          <div className="px-6 py-5 md:px-6">
             <p className="text-xs text-[#111111]/45">
               البريد الإلكتروني
             </p>
@@ -411,7 +411,7 @@ export function CustomerAccount({
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-4 px-6 py-5 md:px-8">
+          <div className="flex items-center justify-between gap-4 px-6 py-5 md:px-6">
             <div>
               <p className="text-xs text-[#111111]/45">
                 حالة الحساب
@@ -429,13 +429,13 @@ export function CustomerAccount({
         </div>
       </section>
 
-      <section className="mt-8 overflow-hidden border border-[#D8C8B5] bg-white">
-        <div className="border-b border-[#D8C8B5] bg-[#F7F4EF] px-6 py-5 md:px-8">
+      <section className="mt-6 overflow-hidden border border-[#D8C8B5] bg-white">
+        <div className="border-b border-[#D8C8B5] bg-[#F7F4EF] px-6 py-5 md:px-6">
           <p className="text-xs tracking-[0.16em] text-[#111111]/40">
             AURA
           </p>
 
-          <h2 className="mt-1 font-editorial text-2xl">
+          <h2 className="mt-1 font-editorial text-xl">
             معلومات المتجر
           </h2>
         </div>
@@ -508,7 +508,7 @@ export function CustomerAccount({
           title="تواصل معنا"
           defaultOpen={false}
         >
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div>
               <p className="text-xs text-[#111111]/45">
                 الهاتف
@@ -588,7 +588,7 @@ export function CustomerAccount({
           title="عن AURA"
           defaultOpen={false}
         >
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div>
               <p className="text-lg font-editorial">
                 {settings.store_name}
@@ -647,7 +647,7 @@ export function CustomerAccount({
           title="الشحن والتوصيل"
           defaultOpen={false}
         >
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div className="grid gap-5 md:grid-cols-2">
               <div>
                 <p className="text-xs text-[#111111]/45">
@@ -726,7 +726,7 @@ export function CustomerAccount({
           defaultOpen={false}
         >
           {settings.faqs.length > 0 ? (
-            <div className="space-y-5">
+            <div className="space-y-4">
               {settings.faqs.map((faq, index) => (
                 <div
                   key={`${faq.question}-${index}`}
@@ -753,7 +753,7 @@ export function CustomerAccount({
           title="الخصوصية والسياسات"
           defaultOpen={false}
         >
-          <div className="space-y-6">
+          <div className="space-y-5">
             {settings.privacy_policy && (
               <div>
                 <p className="mb-2 text-xs text-[#111111]/45">

@@ -61,8 +61,8 @@ export function SearchModal() {
       />
 
       <div className="relative z-10 w-full bg-[#F7F4EF] border-b border-[#D8C8B5] shadow-2xl animate-aura-fade-in">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
-          <div className="flex items-center justify-between mb-4">
+        <div className="max-w-4xl mx-auto px-3 sm:px-5 py-4">
+          <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-[#B79B6C]">
               البحث داخل {sectionLabel}
             </span>
@@ -72,38 +72,38 @@ export function SearchModal() {
               aria-label="إغلاق البحث"
               className="min-w-11 min-h-11 p-1.5 text-[#111111]/60 hover:text-[#111111]"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
           <form onSubmit={handleSubmit} className="relative">
-            <Search className="w-5 h-5 text-[#111111]/50 absolute right-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#111111]/50 absolute right-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`ابحث عن منتج، تصنيف، خامة أو رمز المنتج في ${sectionLabel}...`}
-              className="w-full bg-white border border-[#D8C8B5] pr-12 pl-24 py-3.5 text-sm text-[#111111] placeholder:text-[#111111]/45 focus:outline-none focus:border-[#111111]"
+              className="w-full bg-white border border-[#D8C8B5] pr-10 pl-20 py-3 text-xs text-[#111111] placeholder:text-[#111111]/45 focus:outline-none focus:border-[#111111]"
             />
             {query && (
               <button
                 type="submit"
-                className="absolute left-2 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-[#111111] text-[#F7F4EF] text-xs font-medium hover:bg-[#111111]/85 transition"
+                className="absolute left-2 top-1/2 -translate-y-1/2 px-3 py-1 bg-[#111111] text-[#F7F4EF] text-xs font-medium hover:bg-[#111111]/85 transition"
               >
                 بحث
               </button>
             )}
           </form>
 
-          <div className="mt-6 max-h-[60vh] overflow-y-auto">
+          <div className="mt-4 max-h-[60vh] overflow-y-auto">
             {loading ? (
-              <div className="py-10 flex items-center justify-center gap-2 text-sm text-[#111111]/60">
+              <div className="py-7 flex items-center justify-center gap-2 text-sm text-[#111111]/60">
                 <Loader2 className="w-4 h-4 animate-spin text-[#B79B6C]" />
                 <span>جاري البحث...</span>
               </div>
             ) : results.length === 0 ? (
-              <div className="py-10 text-center">
+              <div className="py-7 text-center">
                 <p className="text-sm font-medium text-[#111111]">
                   لم يتم العثور على نتائج مطابقة لـ &quot;{query}&quot; في{" "}
                   {sectionLabel}.
@@ -114,7 +114,7 @@ export function SearchModal() {
               </div>
             ) : (
               <>
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between mb-2">
                   <p className="text-xs font-semibold text-[#111111]/65">
                     {isSuggestion
                       ? `مقترحات مميزة في ${sectionLabel}`
@@ -138,18 +138,18 @@ export function SearchModal() {
                       key={prod.id}
                       href={`/store/${prod.gender_slug}/product/${prod.slug}`}
                       onClick={() => setSearchOpen(false)}
-                      className="flex items-center gap-3.5 p-2.5 bg-white border border-[#D8C8B5]/50 hover:border-[#B79B6C] transition group"
+                      className="flex items-center gap-3 p-2 bg-white border border-[#D8C8B5]/50 hover:border-[#B79B6C] transition group"
                     >
                       <img
                         src={prod.primary_image}
                         alt={prod.name}
-                        className="w-16 h-16 object-contain sm:object-cover bg-[#EFEAE2] shrink-0"
+                        className="w-14 h-14 object-contain sm:object-cover bg-[#EFEAE2] shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-[11px] text-[#B79B6C]">
                           {prod.category_name}
                         </p>
-                        <p className="text-sm font-medium text-[#111111] sm:truncate group-hover:text-[#B79B6C] transition">
+                        <p className="text-[13px] font-medium text-[#111111] sm:truncate group-hover:text-[#B79B6C] transition">
                           {prod.name}
                         </p>
                         <div className="flex items-center gap-2 mt-1">

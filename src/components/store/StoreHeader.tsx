@@ -43,8 +43,8 @@ export function StoreHeader({
   return (
     <>
       <header className="sticky top-0 z-40 bg-[#F7F4EF]/95 backdrop-blur-md border-b border-[#D8C8B5]/60 transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-18 sm:h-20 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7">
+          <div className="h-16 sm:h-18 flex items-center justify-between gap-3">
             {/* Right side (RTL start): Mobile Menu + Brand Wordmark */}
             <div className="flex items-center gap-3">
               <button
@@ -58,14 +58,14 @@ export function StoreHeader({
 
               <Link
                 href={`/store/${genderSlug}`}
-                className="font-brand text-2xl sm:text-3xl font-medium text-[#111111] tracking-[0.26em] hover:opacity-80 transition select-none flex items-center"
+                className="font-brand text-xl sm:text-2xl font-medium text-[#111111] tracking-[0.26em] hover:opacity-80 transition select-none flex items-center"
                 aria-label={storeName}
               >
                 {logoUrl ? (
                   <img
                     src={logoUrl}
                     alt={storeName}
-                    className="h-9 sm:h-10 w-auto object-contain"
+                    className="h-8 sm:h-9 w-auto object-contain"
                   />
                 ) : (
                   storeName
@@ -76,7 +76,7 @@ export function StoreHeader({
             {/* Center Navigation (Desktop) */}
             <nav
               aria-label="التنقل الرئيسي"
-              className="hidden lg:flex items-center gap-7 text-sm font-medium"
+              className="hidden lg:flex items-center gap-5 text-xs font-medium"
             >
               <Link
                 href={`/store/${genderSlug}`}
@@ -101,7 +101,7 @@ export function StoreHeader({
                     <Link
                       key={g.id}
                       href={`/store/${g.slug}`}
-                      className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
                         active
                           ? "bg-[#111111] text-[#F7F4EF] shadow-sm"
                           : "text-[#111111]/70 hover:text-[#111111]"
@@ -160,7 +160,7 @@ export function StoreHeader({
                 aria-label="البحث"
                 className="hidden lg:flex min-w-11 min-h-11 p-2.5 text-[#111111] hover:text-[#B79B6C] transition items-center justify-center gap-1.5"
               >
-                <Search className="w-[19px] h-[19px] stroke-[1.7]" />
+                <Search className="w-[18px] h-[18px] stroke-[1.7]" />
                 <span className="hidden xl:inline text-xs font-medium">
                   البحث
                 </span>
@@ -172,7 +172,7 @@ export function StoreHeader({
                   aria-label="حسابي"
                   className="hidden lg:flex p-2.5 text-[#111111] hover:text-[#B79B6C] transition items-center gap-1.5"
                 >
-                  <UserRound className="w-[19px] h-[19px] stroke-[1.7]" />
+                  <UserRound className="w-[18px] h-[18px] stroke-[1.7]" />
                   <span className="hidden xl:inline text-xs font-medium">حسابي</span>
                 </Link>
               )}
@@ -216,7 +216,7 @@ export function StoreHeader({
           />
           <aside className="relative w-[84%] max-w-xs bg-[#F7F4EF] h-full shadow-2xl flex flex-col z-10 animate-aura-fade-in">
             <div className="flex items-center justify-between px-5 py-5 border-b border-[#D8C8B5]/60">
-              <span className="font-brand text-2xl tracking-[0.25em] text-[#111111]">
+              <span className="font-brand text-xl tracking-[0.22em] text-[#111111]">
                 {storeName}
               </span>
               <button
@@ -254,7 +254,7 @@ export function StoreHeader({
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-5 space-y-6">
+            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
               <div className="space-y-1">
                 <Link
                   href={`/store/${genderSlug}`}

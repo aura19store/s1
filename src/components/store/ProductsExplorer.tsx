@@ -597,7 +597,7 @@ export function ProductsExplorer({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-7 sm:py-9">
       {/* Breadcrumb & Header */}
       <nav aria-label="مسار التنقل" className="text-xs text-[#111111]/55 mb-4 flex items-center gap-2">
         <Link href={`/store/${genderSlug}`} className="hover:text-[#111111]">
@@ -618,17 +618,17 @@ export function ProductsExplorer({
         )}
       </nav>
 
-      <div className="pb-8 border-b border-[#D8C8B5]/70 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="pb-6 border-b border-[#D8C8B5]/70 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-3xl sm:text-5xl text-[#111111]">
+          <h1 className="font-editorial text-2xl sm:text-3xl text-[#111111]">
             {pageTitle}
           </h1>
           {pageDescription && (
-            <p className="text-sm text-[#111111]/65 mt-2 max-w-2xl">
+            <p className="text-xs text-[#111111]/65 mt-1.5 max-w-2xl">
               {pageDescription}
             </p>
           )}
-          <p className="text-xs text-[#B79B6C] font-medium mt-2.5">
+          <p className="text-[11px] text-[#B79B6C] font-medium mt-2">
             {data.total} منتجًا
           </p>
         </div>
@@ -725,10 +725,10 @@ export function ProductsExplorer({
       )}
 
       {/* Main Layout: Sidebar Filters + Product Grid */}
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
         {/* Desktop Sticky Sidebar */}
         <aside className="hidden lg:block lg:col-span-3">
-          <div className="sticky top-28 bg-[#EFEAE2]/50 border border-[#D8C8B5]/60 p-5">
+          <div className="sticky top-24 bg-[#EFEAE2]/50 border border-[#D8C8B5]/60 p-4">
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#D8C8B5]/60">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-[#B79B6C]" />
@@ -778,7 +778,7 @@ export function ProductsExplorer({
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-7">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
                 {data.products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -788,7 +788,7 @@ export function ProductsExplorer({
               {data.totalPages > 1 && (
                 <nav
                   aria-label="ترقيم الصفحات"
-                  className="mt-12 pt-8 border-t border-[#D8C8B5]/60 flex items-center justify-center gap-2"
+                  className="mt-8 pt-6 border-t border-[#D8C8B5]/60 flex items-center justify-center gap-2"
                 >
                   <button
                     type="button"
