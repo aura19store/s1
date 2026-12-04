@@ -11,7 +11,6 @@ import { StoreHeader } from "@/components/store/StoreHeader";
 import { CartDrawer } from "@/components/store/CartDrawer";
 import { SearchModal } from "@/components/store/SearchModal";
 import { StoreFooter } from "@/components/store/StoreFooter";
-import { WhatsAppFloatingButton } from "@/components/store/WhatsAppFloatingButton";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +48,6 @@ export default async function GenderStoreLayout({
         <StoreFooter settings={settings} genderSlug={activeGender.slug} />
         <CartDrawer />
         <SearchModal />
-        <WhatsAppFloatingButton phone={settings.contact_phone} />
       </div>
     </StoreProvider>
   );
