@@ -58,14 +58,14 @@ export function StoreHeader({
 
               <Link
                 href={`/store/${genderSlug}`}
-                className="font-brand text-xl sm:text-2xl font-medium text-[#111111] tracking-[0.26em] hover:opacity-80 transition select-none flex items-center"
+                className="font-brand text-xl sm:text-2xl font-medium text-[#111111] tracking-[0.26em] hover:opacity-80 transition select-none flex items-center shrink-0"
                 aria-label={storeName}
               >
                 {logoUrl ? (
                   <img
                     src={logoUrl}
                     alt={storeName}
-                    className="h-8 sm:h-9 w-auto object-contain"
+                    className="h-8 sm:h-9 w-auto max-w-none object-contain shrink-0"
                   />
                 ) : (
                   storeName

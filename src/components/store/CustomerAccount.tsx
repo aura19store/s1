@@ -376,60 +376,42 @@ export function CustomerAccount({
         </p>
       )}
 
-      <section className="overflow-hidden border border-[#D8C8B5] bg-white">
-        <div className="border-b border-[#D8C8B5] bg-[#F7F4EF] px-6 py-5 md:px-6">
-          <h2 className="font-editorial text-xl">
-            معلومات الحساب
-          </h2>
+      <section className="relative overflow-hidden rounded-2xl border border-[#CDBDA8] bg-white shadow-[0_12px_40px_rgba(17,17,17,0.06)]">
+        <div className="pointer-events-none absolute inset-1 rounded-[14px] border border-[#D8C8B5]/45" />
 
-          <p className="mt-1 text-xs text-[#111111]/55">
-            البيانات المرتبطة بحسابك
-          </p>
+        <div className="relative border-b border-[#D8C8B5]/70 bg-gradient-to-l from-[#F7F4EF] to-white px-5 py-5 md:px-6">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-[9px] font-medium tracking-[0.28em] text-[#B79B6C]">AURA</p>
+              <h2 className="mt-1.5 font-editorial text-xl">معلومات الحساب</h2>
+              <p className="mt-1 text-[11px] text-[#111111]/50">البيانات المرتبطة بحسابك</p>
+            </div>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#CDBDA8] bg-white text-[10px] tracking-[0.12em] text-[#B79B6C]">A</span>
+          </div>
         </div>
 
-        <div className="divide-y divide-[#D8C8B5]/60">
-          <div className="px-6 py-5 md:px-6">
-            <p className="text-xs text-[#111111]/45">
-              الاسم
-            </p>
-
-            <p className="mt-2 text-base">
-              {data.profile.name || "غير مضاف"}
-            </p>
+        <div className="relative grid md:grid-cols-2">
+          <div className="border-b border-[#D8C8B5]/55 px-5 py-5 md:border-b-0 md:border-l md:px-6">
+            <p className="text-[10px] tracking-[0.08em] text-[#111111]/40">الاسم</p>
+            <p className="mt-2 text-sm font-medium">{data.profile.name || "غير مضاف"}</p>
           </div>
 
-          <div className="px-6 py-5 md:px-6">
-            <p className="text-xs text-[#111111]/45">
-              البريد الإلكتروني
-            </p>
-
-            <p
-              className="mt-2 break-all text-base"
-              dir="ltr"
-            >
-              {data.profile.email}
-            </p>
+          <div className="border-b border-[#D8C8B5]/55 px-5 py-5 md:border-b-0 md:px-6">
+            <p className="text-[10px] tracking-[0.08em] text-[#111111]/40">البريد الإلكتروني</p>
+            <p className="mt-2 break-all text-sm font-medium" dir="ltr">{data.profile.email}</p>
           </div>
 
-          <div className="flex items-center justify-between gap-4 px-6 py-5 md:px-6">
+          <div className="flex items-center justify-between gap-4 bg-[#F7F4EF]/55 px-5 py-4 md:col-span-2 md:px-6">
             <div>
-              <p className="text-xs text-[#111111]/45">
-                حالة الحساب
-              </p>
-
-              <p className="mt-2 text-base">
-                الحساب نشط
-              </p>
+              <p className="text-[10px] tracking-[0.08em] text-[#111111]/40">حالة الحساب</p>
+              <p className="mt-1.5 text-sm font-medium">الحساب نشط</p>
             </div>
-
-            <span className="border border-[#D8C8B5] px-3 py-1.5 text-xs">
-              نشط
-            </span>
+            <span className="rounded-full border border-[#B79B6C]/50 bg-white px-3 py-1.5 text-[10px] font-medium text-[#8D7045]">نشط</span>
           </div>
         </div>
       </section>
 
-      <section className="mt-6 overflow-hidden border border-[#D8C8B5] bg-white">
+      <section className="relative mt-6 overflow-hidden rounded-2xl border border-[#CDBDA8] bg-white shadow-[0_12px_40px_rgba(17,17,17,0.06)]">
         <div className="border-b border-[#D8C8B5] bg-[#F7F4EF] px-6 py-5 md:px-6">
           <p className="text-xs tracking-[0.16em] text-[#111111]/40">
             AURA
