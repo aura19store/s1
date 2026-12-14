@@ -431,6 +431,23 @@ export async function queryStoreProducts(opts: ProductQueryOptions): Promise<{
     }
   }
 
+  const hasPriceFilter = opts.minPrice !== undefined ? true : opts.maxPrice !== undefined;
+  const sqlSort = opts.sort ? opts.sort : "featured";
+  const canUseSqlPagination = !hasPriceFilter ? (sqlSort === "featured" ? true : (sqlSort === "newest" ? true : sqlSort === "bestselling")) : false;
+  if (canUseSqlPagination) {
+    const limit = Math.max(1, Math.min(48, opts.limit || 12));
+    const countRow = await queryOne<{ total: number }>("SELECT COUNT(*) as total FROM products p LEFT JOIN categories c ON c.id = p.category_id WHERE " + where.join(" AND "), ...params);
+    const total = Number(countRow?.total || 0);
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const page = Math.max(1, Math.min(totalPages, opts.page || 1));
+    const offset = (page - 1) * limit;
+    const orderBy = sqlSort === "newest" ? "p.id DESC" : (sqlSort === "bestselling" ? "p.sales_count DESC" : "p.is_featured DESC, p.sales_count DESC");
+    const [rawRows, promotions] = await Promise.all([
+      queryAll<Record<string, unknown>>("SELECT p.*, g.slug as gender_slug, c.name as category_name, c.slug as category_slug FROM products p JOIN genders g ON g.id = p.gender_id LEFT JOIN categories c ON c.id = p.category_id WHERE " + where.join(" AND ") + " ORDER BY " + orderBy + " LIMIT ? OFFSET ?", ...params, limit, offset),
+      getActivePromotions(),
+    ]);
+    return { products: await hydrateProducts(rawRows, promotions), total, page, totalPages };
+  }
   const [rawRows, promotions] = await Promise.all([
     queryAll<Record<string, unknown>>(
       `SELECT p.*, g.slug as gender_slug, c.name as category_name, c.slug as category_slug
