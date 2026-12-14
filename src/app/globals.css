@@ -152,4 +152,4 @@ html[data-aura-boot] .aura-arrival {
 @keyframes aura-orbit { from { transform: translateX(-50%) rotate(-28deg) scale(.96); opacity: .3; } to { transform: translateX(-50%) rotate(-22deg) scale(1); opacity: 1; } }
 @keyframes aura-sphere { from { transform: translateY(12px); } to { transform: translateY(0); } }
 html[data-aura-lite] .aura-arrival-orbit, html[data-aura-lite] .aura-arrival-sphere { animation: none; }
-@media (prefers-reduced-motion: reduce) { html[data-aura-boot] .aura-arrival { display: none; animation: none; } }
+.aura-interactive { touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease-out, opacity 140ms ease-out; } .aura-interactive:active { transform: scale(.975); } @media (prefers-reduced-motion: reduce) { html[data-aura-boot] .aura-arrival { display: none; animation: none; } }
