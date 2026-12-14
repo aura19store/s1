@@ -13,8 +13,9 @@ import {
   getRenderStoreSettings as getStoreSettings,
 } from "@/lib/store-render-queries";
 import { ProductCard } from "@/components/store/ProductCard";
+import { withDbClient } from "@/db";
 
-export const dynamic = "force-dynamic";
+
 
 export async function generateMetadata({
   params,
@@ -48,28 +49,16 @@ export default async function GenderHomePage({
   const gender = await getGenderBySlug(genderSlug);
   if (!gender) notFound();
 
-  const [sections, categories, featuredRes, newRes, bestRes] =
-    await Promise.all([
-      getHomepageSections(gender.slug),
-      getCategoriesByGender(gender.id),
-      queryStoreProducts({
-        genderId: gender.id,
-        collection: "featured",
-        limit: 4,
-      }),
-      queryStoreProducts({
-        genderId: gender.id,
-        collection: "new-arrivals",
-        sort: "newest",
-        limit: 4,
-      }),
-      queryStoreProducts({
-        genderId: gender.id,
-        collection: "bestsellers",
-        sort: "bestselling",
-        limit: 4,
-      }),
-    ]);
+  const [sections, categories] = await Promise.all([
+    getHomepageSections(gender.slug),
+    getCategoriesByGender(gender.id),
+  ]);
+
+  const [featuredRes, newRes, bestRes] = await withDbClient((db) => Promise.all([
+    queryStoreProducts({ genderId: gender.id, collection: "featured", limit: 4 }, db),
+    queryStoreProducts({ genderId: gender.id, collection: "new-arrivals", sort: "newest", limit: 4 }, db),
+    queryStoreProducts({ genderId: gender.id, collection: "bestsellers", sort: "bestselling", limit: 4 }, db),
+  ]));
 
   const featuredProducts = featuredRes.products;
   const newArrivals = newRes.products;

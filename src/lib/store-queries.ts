@@ -214,14 +214,15 @@ export async function getHomepageSections(
 
 async function hydrateProducts(
   rawRows: Record<string, unknown>[],
-  promotions?: PromotionRow[]
+  promotions?: PromotionRow[],
+  db?: DbClient
 ): Promise<StoreProductCard[]> {
   if (rawRows.length === 0) return [];
   const ids = rawRows.map((r) => Number(r.id));
   const placeholders = ids.map(() => "?").join(",");
 
   const [imagesRows, attrRows, activePromos] = await Promise.all([
-    queryAll<{
+    (db ? db.queryAll : queryAll)<{
       id: number;
       product_id: number;
       url: string;
@@ -235,7 +236,7 @@ async function hydrateProducts(
        ORDER BY is_primary DESC, sort_order ASC, id ASC`,
       ...ids
     ),
-    queryAll<{
+    (db ? db.queryAll : queryAll)<{
       product_id: number;
       attr_slug: string;
       val_slug: string;
@@ -250,7 +251,7 @@ async function hydrateProducts(
        ORDER BY av.sort_order ASC`,
       ...ids
     ),
-    promotions ? Promise.resolve(promotions) : getActivePromotions(),
+    promotions ? Promise.resolve(promotions) : getActivePromotions(db),
   ]);
 
   const imagesByProd = new Map<
@@ -361,7 +362,7 @@ export interface ProductQueryOptions {
   limit?: number;
 }
 
-export async function queryStoreProducts(opts: ProductQueryOptions): Promise<{
+export async function queryStoreProducts(opts: ProductQueryOptions, db?: DbClient): Promise<{
   products: StoreProductCard[];
   total: number;
   page: number;
@@ -436,20 +437,20 @@ export async function queryStoreProducts(opts: ProductQueryOptions): Promise<{
   const canUseSqlPagination = !hasPriceFilter ? (sqlSort === "featured" ? true : (sqlSort === "newest" ? true : sqlSort === "bestselling")) : false;
   if (canUseSqlPagination) {
     const limit = Math.max(1, Math.min(48, opts.limit || 12));
-    const countRow = await queryOne<{ total: number }>("SELECT COUNT(*) as total FROM products p LEFT JOIN categories c ON c.id = p.category_id WHERE " + where.join(" AND "), ...params);
+    const countRow = await (db ? db.queryOne : queryOne)<{ total: number }>("SELECT COUNT(*) as total FROM products p LEFT JOIN categories c ON c.id = p.category_id WHERE " + where.join(" AND "), ...params);
     const total = Number(countRow?.total || 0);
     const totalPages = Math.max(1, Math.ceil(total / limit));
     const page = Math.max(1, Math.min(totalPages, opts.page || 1));
     const offset = (page - 1) * limit;
     const orderBy = sqlSort === "newest" ? "p.id DESC" : (sqlSort === "bestselling" ? "p.sales_count DESC" : "p.is_featured DESC, p.sales_count DESC");
     const [rawRows, promotions] = await Promise.all([
-      queryAll<Record<string, unknown>>("SELECT p.*, g.slug as gender_slug, c.name as category_name, c.slug as category_slug FROM products p JOIN genders g ON g.id = p.gender_id LEFT JOIN categories c ON c.id = p.category_id WHERE " + where.join(" AND ") + " ORDER BY " + orderBy + " LIMIT ? OFFSET ?", ...params, limit, offset),
-      getActivePromotions(),
+      (db ? db.queryAll : queryAll)<Record<string, unknown>>("SELECT p.*, g.slug as gender_slug, c.name as category_name, c.slug as category_slug FROM products p JOIN genders g ON g.id = p.gender_id LEFT JOIN categories c ON c.id = p.category_id WHERE " + where.join(" AND ") + " ORDER BY " + orderBy + " LIMIT ? OFFSET ?", ...params, limit, offset),
+      getActivePromotions(db),
     ]);
-    return { products: await hydrateProducts(rawRows, promotions), total, page, totalPages };
+    return { products: await hydrateProducts(rawRows, promotions, db), total, page, totalPages };
   }
   const [rawRows, promotions] = await Promise.all([
-    queryAll<Record<string, unknown>>(
+    (db ? db.queryAll : queryAll)<Record<string, unknown>>(
       `SELECT p.*, g.slug as gender_slug, c.name as category_name, c.slug as category_slug
        FROM products p
        JOIN genders g ON g.id = p.gender_id
@@ -457,7 +458,7 @@ export async function queryStoreProducts(opts: ProductQueryOptions): Promise<{
        WHERE ${where.join(" AND ")}`,
       ...params
     ),
-    getActivePromotions(),
+    getActivePromotions(db),
   ]);
 
   // Apply every price bound to the same promotion-aware price shown on cards.
@@ -491,7 +492,7 @@ export async function queryStoreProducts(opts: ProductQueryOptions): Promise<{
   const totalPages = Math.max(1, Math.ceil(total / limit));
   const page = Math.max(1, Math.min(totalPages, opts.page || 1));
   const offset = (page - 1) * limit;
-  const products = await hydrateProducts(priced.slice(offset, offset + limit).map(({ row }) => row), promotions);
+  const products = await hydrateProducts(priced.slice(offset, offset + limit).map(({ row }) => row), promotions, db);
 
   return { products, total, page, totalPages };
 }
