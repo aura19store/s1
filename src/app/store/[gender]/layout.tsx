@@ -12,8 +12,6 @@ import { CartDrawer } from "@/components/store/CartDrawer";
 import { SearchModal } from "@/components/store/SearchModal";
 import { StoreFooter } from "@/components/store/StoreFooter";
 
-export const dynamic = "force-dynamic";
-
 export default async function GenderStoreLayout({
   children,
   params,
