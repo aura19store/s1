@@ -542,8 +542,28 @@ export async function getDynamicFiltersForGender(
     ...scopeParams
   );
 
+  const colStatsPromise = queryOne<{
+    new_cnt: number;
+    best_cnt: number;
+    lim_cnt: number;
+    in_stock: number;
+    out_stock: number;
+  }>(
+    `SELECT
+       SUM(CASE WHEN p.is_new_arrival = 1 THEN 1 ELSE 0 END) as new_cnt,
+       SUM(CASE WHEN p.is_bestseller = 1 THEN 1 ELSE 0 END) as best_cnt,
+       SUM(CASE WHEN p.is_limited_edition = 1 THEN 1 ELSE 0 END) as lim_cnt,
+       SUM(CASE WHEN p.stock_quantity > 0 THEN 1 ELSE 0 END) as in_stock,
+       SUM(CASE WHEN p.stock_quantity <= 0 THEN 1 ELSE 0 END) as out_stock
+     FROM products p
+     ${scopeJoin}
+     WHERE ${scopeWhere}`,
+    ...scopeParams
+  );
+
+
   const grouped = new Map<number, DynamicFilterGroup>();
-  const attrRows = await attrRowsPromise;
+  const [categories, attrRows, colStats] = await Promise.all([categoriesPromise, attrRowsPromise, colStatsPromise]);
   for (const row of attrRows) {
     const attrId = Number(row.attr_id);
     let g = grouped.get(attrId);
@@ -566,26 +586,7 @@ export async function getDynamicFiltersForGender(
     });
   }
 
-  const colStatsPromise = queryOne<{
-    new_cnt: number;
-    best_cnt: number;
-    lim_cnt: number;
-    in_stock: number;
-    out_stock: number;
-  }>(
-    `SELECT
-       SUM(CASE WHEN p.is_new_arrival = 1 THEN 1 ELSE 0 END) as new_cnt,
-       SUM(CASE WHEN p.is_bestseller = 1 THEN 1 ELSE 0 END) as best_cnt,
-       SUM(CASE WHEN p.is_limited_edition = 1 THEN 1 ELSE 0 END) as lim_cnt,
-       SUM(CASE WHEN p.stock_quantity > 0 THEN 1 ELSE 0 END) as in_stock,
-       SUM(CASE WHEN p.stock_quantity <= 0 THEN 1 ELSE 0 END) as out_stock
-     FROM products p
-     ${scopeJoin}
-     WHERE ${scopeWhere}`,
-    ...scopeParams
-  );
 
-  const [categories, colStats] = await Promise.all([categoriesPromise, colStatsPromise]);
 
   const collections = [
     {
