@@ -8,7 +8,7 @@ import {
 import { getRenderGenderBySlug as getGenderBySlug } from "@/lib/store-render-queries";
 import { ProductsExplorer } from "@/components/store/ProductsExplorer";
 
-export const dynamic = "force-dynamic";
+
 
 export async function generateMetadata({
   params,

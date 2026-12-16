@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getProductDetailBySlug, getStoreSettings } from "@/lib/store-queries";
 import { ProductDetailClient } from "@/components/store/ProductDetailClient";
 
-export const dynamic = "force-dynamic";
+
 
 // Some runtimes pass encoded path segments through as params instead of decoding them.
 function decodeProductSlug(slug: string): string {
