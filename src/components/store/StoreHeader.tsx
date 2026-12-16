@@ -299,7 +299,7 @@ export function StoreHeader({
                     {categories.map((cat) => (
                       <Link
                         key={cat.id}
-                        href={`/store/${genderSlug}/category/${cat.slug}`}
+                        href={`/store/${genderSlug}/category/${cat.slug}`} prefetch={true}
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-2 py-1 text-xs text-[#111111]/85 hover:text-[#111111]"
                       >

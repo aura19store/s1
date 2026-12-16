@@ -506,9 +506,7 @@ export async function getDynamicFiltersForGender(
   collections: { slug: string; label: string; count: number }[];
   availability: { inStock: number; outOfStock: number };
 }> {
-  const categories = (await getCategoriesByGender(genderId)).filter(
-    (c) => c.product_count > 0
-  );
+  const categoriesPromise = getCategoriesByGender(genderId).then((rows) => rows.filter((c) => c.product_count > 0));
 
   const scopeJoin = categorySlug
     ? "JOIN categories c ON c.id = p.category_id AND c.slug = ? AND c.is_visible = 1"
@@ -518,7 +516,7 @@ export async function getDynamicFiltersForGender(
     : "p.gender_id = ? AND p.status = 'active' AND (p.category_id IS NULL OR c.is_visible = 1)";
   const scopeParams = categorySlug ? [categorySlug, genderId] : [genderId];
 
-  const attrRows = await queryAll<{
+  const attrRowsPromise = queryAll<{
     attr_id: number;
     attr_slug: string;
     attr_name: string;
@@ -545,6 +543,7 @@ export async function getDynamicFiltersForGender(
   );
 
   const grouped = new Map<number, DynamicFilterGroup>();
+  const attrRows = await attrRowsPromise;
   for (const row of attrRows) {
     const attrId = Number(row.attr_id);
     let g = grouped.get(attrId);
@@ -567,7 +566,7 @@ export async function getDynamicFiltersForGender(
     });
   }
 
-  const colStats = await queryOne<{
+  const colStatsPromise = queryOne<{
     new_cnt: number;
     best_cnt: number;
     lim_cnt: number;
@@ -585,6 +584,8 @@ export async function getDynamicFiltersForGender(
      WHERE ${scopeWhere}`,
     ...scopeParams
   );
+
+  const [categories, colStats] = await Promise.all([categoriesPromise, colStatsPromise]);
 
   const collections = [
     {
