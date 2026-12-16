@@ -1,11 +1,12 @@
 import React from "react";
 import { notFound } from "next/navigation";
+import { withDbClient } from "@/db";
 import {
-  getRenderCategoriesByGender as getCategoriesByGender,
-  getRenderGenderBySlug as getGenderBySlug,
-  getRenderGenders as getGenders,
-  getRenderStoreSettings as getStoreSettings,
-} from "@/lib/store-render-queries";
+  getCategoriesByGender,
+  getGenderBySlug,
+  getGenders,
+  getStoreSettings,
+} from "@/lib/store-queries";
 import { StoreProvider } from "@/components/store/StoreProvider";
 import { StoreHeader } from "@/components/store/StoreHeader";
 import { CartDrawer } from "@/components/store/CartDrawer";
@@ -20,16 +21,25 @@ export default async function GenderStoreLayout({
   params: Promise<{ gender: string }>;
 }) {
   const { gender: genderSlug } = await params;
-  const activeGender = await getGenderBySlug(genderSlug);
-  if (!activeGender) {
+
+  const result = await withDbClient(async (db) => {
+    const activeGender = await getGenderBySlug(genderSlug, db);
+    if (!activeGender) return null;
+
+    const [settings, genders, categories] = await Promise.all([
+      getStoreSettings(db),
+      getGenders(db),
+      getCategoriesByGender(activeGender.id, db),
+    ]);
+
+    return { activeGender, settings, genders, categories };
+  });
+
+  if (!result) {
     notFound();
   }
 
-  const [settings, genders, categories] = await Promise.all([
-    getStoreSettings(),
-    getGenders(),
-    getCategoriesByGender(activeGender.id),
-  ]);
+  const { activeGender, settings, genders, categories } = result;
 
   return (
     <StoreProvider genderSlug={activeGender.slug}>

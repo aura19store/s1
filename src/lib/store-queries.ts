@@ -172,25 +172,21 @@ export async function getStoreSettings(db?: DbClient): Promise<StoreSettings> {
   };
 }
 
-export async function getGenders(): Promise<GenderItem[]> {
-  return queryAll<GenderItem>(
-    `SELECT id, slug, name, shop_heading, entry_title, entry_subtitle, entry_image, sort_order
-     FROM genders WHERE is_visible = 1 ORDER BY sort_order ASC, id ASC`
-  );
+export async function getGenders(db?: DbClient): Promise<GenderItem[]> {
+  const sql = `SELECT id, slug, name, shop_heading, entry_title, entry_subtitle, entry_image, sort_order FROM genders WHERE is_visible = 1 ORDER BY sort_order ASC, id ASC`;
+  return db ? db.queryAll<GenderItem>(sql) : queryAll<GenderItem>(sql);
 }
 
-export async function getGenderBySlug(slug: string): Promise<GenderItem | null> {
-  return queryOne<GenderItem>(
-    `SELECT id, slug, name, shop_heading, entry_title, entry_subtitle, entry_image, sort_order
-     FROM genders WHERE slug = ? AND is_visible = 1`,
-    slug
-  );
+export async function getGenderBySlug(slug: string, db?: DbClient): Promise<GenderItem | null> {
+  const sql = `SELECT id, slug, name, shop_heading, entry_title, entry_subtitle, entry_image, sort_order FROM genders WHERE slug = ? AND is_visible = 1`;
+  return db ? db.queryOne<GenderItem>(sql, slug) : queryOne<GenderItem>(sql, slug);
 }
 
 export async function getCategoriesByGender(
-  genderId: number
+  genderId: number,
+  db?: DbClient
 ): Promise<CategoryItem[]> {
-  const rows = await queryAll<CategoryItem>(
+  const rows = await (db ? db.queryAll<CategoryItem> : queryAll<CategoryItem>)(
     `SELECT c.id, c.gender_id, c.parent_id, c.slug, c.name, c.description, c.image_url, c.sort_order, c.is_visible,
             (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.status = 'active') as product_count
      FROM categories c
