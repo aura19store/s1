@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { queryOne } from "@/db";
+import { queryOne, withDbClient } from "@/db";
 import {
   getDynamicFiltersForGender,
   queryStoreProducts,
@@ -11,8 +11,8 @@ import { ProductsExplorer } from "@/components/store/ProductsExplorer";
 
 
 
-function getCategory(genderId: number, slug: string) {
-  return queryOne<{
+function getCategory(genderId: number, slug: string, db?: import("@/db").DbClient) {
+  return (db ? db.queryOne : queryOne)<{
     id: number;
     slug: string;
     name: string;
@@ -53,11 +53,6 @@ export default async function CategoryPage({
 }) {
   const { gender: genderSlug, slug } = await params;
   const sp = await searchParams;
-  const gender = await getGenderBySlug(genderSlug);
-  if (!gender) notFound();
-
-  const category = await getCategory(gender.id, slug);
-  if (!category) notFound();
 
   const getStr = (key: string) => {
     const val = sp[key];
@@ -72,22 +67,36 @@ export default async function CategoryPage({
     }
   }
 
-  const [result, filters] = await Promise.all([
-    queryStoreProducts({
-      genderId: gender.id,
-      categorySlug: category.slug,
-      search: getStr("q") || undefined,
-      collection: getStr("collection") || undefined,
-      minPrice: getStr("minPrice") ? Number(getStr("minPrice")) : undefined,
-      maxPrice: getStr("maxPrice") ? Number(getStr("maxPrice")) : undefined,
-      availability: (getStr("availability") || "") as "in_stock" | "out_of_stock" | "",
-      attributes,
-      sort: getStr("sort") || "featured",
-      page: Number(getStr("page") || "1"),
-      limit: 12,
-    }),
-    getDynamicFiltersForGender(gender.id, category.slug),
-  ]);
+  const data = await withDbClient(async (db) => {
+    const gender = await getGenderBySlug(genderSlug, db);
+    if (!gender) return null;
+
+    const category = await getCategory(gender.id, slug, db);
+    if (!category) return null;
+
+    const [result, filters] = await Promise.all([
+      queryStoreProducts({
+        genderId: gender.id,
+        categorySlug: category.slug,
+        search: getStr("q") || undefined,
+        collection: getStr("collection") || undefined,
+        minPrice: getStr("minPrice") ? Number(getStr("minPrice")) : undefined,
+        maxPrice: getStr("maxPrice") ? Number(getStr("maxPrice")) : undefined,
+        availability: (getStr("availability") || "") as "in_stock" | "out_of_stock" | "",
+        attributes,
+        sort: getStr("sort") || "featured",
+        page: Number(getStr("page") || "1"),
+        limit: 12,
+      }, db),
+      getDynamicFiltersForGender(gender.id, category.slug, db),
+    ]);
+
+    return { gender, category, result, filters };
+  });
+
+  if (!data) notFound();
+
+  const { gender, category, result, filters } = data;
   const genderLabel = gender.slug === "women" ? "النسائي" : "الرجالي";
 
   return (

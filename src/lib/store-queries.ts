@@ -495,14 +495,15 @@ export async function queryStoreProducts(opts: ProductQueryOptions, db?: DbClien
 
 export async function getDynamicFiltersForGender(
   genderId: number,
-  categorySlug?: string
+  categorySlug?: string,
+  db?: DbClient
 ): Promise<{
   categories: CategoryItem[];
   attributes: DynamicFilterGroup[];
   collections: { slug: string; label: string; count: number }[];
   availability: { inStock: number; outOfStock: number };
 }> {
-  const categoriesPromise = getCategoriesByGender(genderId).then((rows) => rows.filter((c) => c.product_count > 0));
+  const categoriesPromise = getCategoriesByGender(genderId, db).then((rows) => rows.filter((c) => c.product_count > 0));
 
   const scopeJoin = categorySlug
     ? "JOIN categories c ON c.id = p.category_id AND c.slug = ? AND c.is_visible = 1"
@@ -512,7 +513,7 @@ export async function getDynamicFiltersForGender(
     : "p.gender_id = ? AND p.status = 'active' AND (p.category_id IS NULL OR c.is_visible = 1)";
   const scopeParams = categorySlug ? [categorySlug, genderId] : [genderId];
 
-  const attrRowsPromise = queryAll<{
+  const attrRowsPromise = (db ? db.queryAll : queryAll)<{
     attr_id: number;
     attr_slug: string;
     attr_name: string;
@@ -538,7 +539,7 @@ export async function getDynamicFiltersForGender(
     ...scopeParams
   );
 
-  const colStatsPromise = queryOne<{
+  const colStatsPromise = (db ? db.queryOne : queryOne)<{
     new_cnt: number;
     best_cnt: number;
     lim_cnt: number;
