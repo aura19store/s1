@@ -153,3 +153,6 @@ html[data-aura-boot] .aura-arrival {
 @keyframes aura-sphere { from { transform: translateY(12px); } to { transform: translateY(0); } }
 html[data-aura-lite] .aura-arrival-orbit, html[data-aura-lite] .aura-arrival-sphere { animation: none; }
 .aura-interactive { touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease-out, opacity 140ms ease-out; } .aura-interactive:active { transform: scale(.975); } @media (prefers-reduced-motion: reduce) { html[data-aura-boot] .aura-arrival { display: none; animation: none; } }
+@keyframes aura-loading{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}.animate-aura-loading{animation:aura-loading 900ms ease-in-out infinite}
+@keyframes aura-loading{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.animate-aura-loading{animation:aura-loading 900ms ease-in-out infinite}
